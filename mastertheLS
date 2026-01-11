@@ -1,1 +1,2 @@
-ls -mt -p -A | tr -d ' '
+ls -mt -p -A | tr -d ' '   
+klkk
