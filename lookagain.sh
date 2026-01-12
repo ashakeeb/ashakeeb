@@ -1,0 +1,1 @@
+find -name '*.sh' | ls -r | tr -d '.sh'
