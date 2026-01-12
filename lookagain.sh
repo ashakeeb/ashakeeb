@@ -1,1 +1,1 @@
-find -name '*.sh' | tr -d '.sh' | sed 's/^\///'
+find -name '*.sh' | tr -d '.sh'
