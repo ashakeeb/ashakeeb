@@ -4,8 +4,10 @@ import "github.com/01-edu/z01"
 
 func main() {
 
-	z01.PrintRune('r')
-	z01.PrintRune('\n')
-
-
+	 for i :='a';  i <= 'z'; i++{
+	z01.PrintRune(i)
+	
+	
+}
+z01.PrintRune('\n')
 }
