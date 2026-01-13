@@ -1,4 +1,4 @@
-module piscune
+module piscine
 
 go 1.25.5
 
