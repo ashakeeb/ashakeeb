@@ -10,8 +10,6 @@ func PrintStr(s string) {
 
 	for i := 0; i <= len(s)-1; i++ {
 		z01.PrintRune(arr[i])
-		
-
 	}
 	z01.PrintRune('\n')
 }
