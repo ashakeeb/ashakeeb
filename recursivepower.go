@@ -1,12 +1,10 @@
 package piscine
 
-import ()
-
 func RecursivePower(num int, power int) int {
 
-	if power == 0  {
+	if power == 0 {
 		return 1
-	
+
 	} else if power < 0 {
 		return 0
 	}
