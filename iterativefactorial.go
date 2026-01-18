@@ -7,13 +7,14 @@ import (
 
 // func main(){
 
-//fmt.Println(IterativeFactorial(-1))
+// fmt.Println(IterativeFactorial(6))
+
 //}
 
 func IterativeFactorial(num int) int {
 	res := 1
 
-	if num < 0 {
+	if num < 0 || num > 20 {
 		return 0
 	} else {
 
