@@ -1,10 +1,11 @@
 package main
 
-import "github.com/01-edu/z01"
+import (
+	"fmt"
+
+	"piscine"
+)
 
 func main() {
-	for i := 122; i >= 97; i-- {
-		z01.PrintRune(rune(i))
-	}
-	z01.PrintRune('\n')
+	fmt.Println(piscine.Compare("Hello!", "Hello!"))
 }

@@ -14,7 +14,7 @@ import (
 func IterativeFactorial(num int) int {
 	res := 1
 
-	if num < 0 || num > 20 {
+	if num < 0 || num > 20 { // checking non possible num snd overflows num (20)
 		return 0
 	} else {
 
