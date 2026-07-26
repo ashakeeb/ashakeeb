@@ -1,0 +1,61 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+
+	
+)
+
+func main(){
+	if len(os.Args) < 3 {
+		return 
+	}
+	str:= os.Args[1]
+	if  str[0] != '[' || str[len(str)-1] != ']' {
+		fmt.Println("Invalid Input.")
+		return
+	}
+	str = strings.Trim(str, "[]")
+
+	target:= os.Args[2]
+
+	parts := strings.Split(str, ",")
+
+	pairs:= []int{}
+	
+	for _, p := range parts{
+		p = strings.TrimSpace(p)
+		num, err := strconv.Atoi(p)
+		if err != nil {
+			fmt.Println("Invalid number:",p)
+			return
+		}
+		pairs = append(pairs, num)
+
+	}
+	targetSum, err := strconv.Atoi(target)
+	if err != nil {
+		fmt.Println("Invalid target sum.")
+		return
+	}
+
+ sum := [][]int{}
+ for i := 0; i < len(pairs); i++ {
+	for j := i+1; j < len(pairs); j++{
+		if pairs[i] + pairs[j] == targetSum {
+			sum = append(sum, []int{i,j})
+		 	}
+
+		}
+ 	}
+	if len(sum) == 0 {
+		fmt.Println("No pairs found.")
+		
+	}else {
+		fmt.Printf("Pairs with sum %d: %v\n", targetSum, sum)
+	}
+
+}

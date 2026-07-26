@@ -1,0 +1,65 @@
+	
+package main
+
+import (
+	"fmt"
+	"os"
+	"strings"
+)
+
+func main() {
+	if len(os.Args) !=2 {
+		fmt.Println("Usage: go run main.go <text>")
+		return
+	}
+	
+	
+	// Read banner file
+	data, err := os.ReadFile("thinkertoy.txt")
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	font := strings.Split(string(data), "\n")
+
+	input := os.Args[1] 
+	
+	
+	var rows [8]string
+
+	for i := 0; i < len(input); i++ {
+
+		// Handle escaped \n
+		if input[i] == '\\' && i+1 < len(input) && input[i+1] == 'n' {
+			printRows(rows)
+			rows = [8]string{}
+			i++ // skip 'n'
+			continue
+		}
+
+		// ASCII character index
+		c := input[i]
+
+		if c < ' ' || c > '~' {
+			continue
+		}
+
+		start := (int(c)-32)*9 + 1
+
+		for line := 0; line < 8; line++ {
+			rows[line] += font[start+line]
+		}
+	}
+
+	// Print remaining rows
+	if rows[0] != "" {
+		printRows(rows)
+	}
+}
+
+func printRows(rows [8]string) {
+	for i := 0; i < 8; i++ {
+		fmt.Println(rows[i])
+	}
+}
