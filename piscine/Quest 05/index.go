@@ -1,6 +1,4 @@
 package piscine
-import()
-
 
 func Index(s string, toFind string) int {
 	arr1 := []rune(s)
@@ -14,13 +12,8 @@ func Index(s string, toFind string) int {
 	return -1
 }
 
-
-
-
-
 // func Index(s string, toFind string) int { another code version
 
-	
 // 	for i:=0; i < len(s); i++ {
 // 		for j := 0; j < len(toFind); j++ {
 
@@ -28,11 +21,10 @@ func Index(s string, toFind string) int {
 // 				return -1
 // 			}
 
-
 // 			if s[i+j] == toFind[j] {
 // 				return i
-				
-// 			}  
+
+// 			}
 // 		}
 // 	}
 // 	return 0

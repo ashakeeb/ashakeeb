@@ -1,12 +1,9 @@
 package piscine
-import(
 
-)
-	func RetianFirstHalf(str string) string {
-	
-	r:=[]rune(str)
+func RetianFirstHalf(str string) string {
+	r := []rune(str)
 
-	end := len(r)/2
+	end := len(r) / 2
 
 	if len(r) == 1 {
 		return str
@@ -15,8 +12,5 @@ import(
 	if len(r) == 0 {
 		return ""
 	}
-		return string(r[:end])
+	return string(r[:end])
 }
-
-
-

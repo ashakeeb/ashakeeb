@@ -1,25 +1,22 @@
 package piscine
-import (
 
-)
-func FishAndChips(n  int) string {
-
+func FishAndChips(n int) string {
 	if n < 0 {
-	    return "error: number is negative"
+		return "error: number is negative"
 	}
 
-	if n % 2 == 0 &&   n % 3 == 0 { // take care of if's order
+	if n%2 == 0 && n%3 == 0 { // take care of if's order
 
-	     return "fish and chips"
-	    }
-
-	if n % 2 == 0 {
-	    return "fish"
+		return "fish and chips"
 	}
 
-	if n % 3 == 0 {
-	    return "chips"
+	if n%2 == 0 {
+		return "fish"
 	}
-    
-     return "error: non divisible"
- }
+
+	if n%3 == 0 {
+		return "chips"
+	}
+
+	return "error: non divisible"
+}

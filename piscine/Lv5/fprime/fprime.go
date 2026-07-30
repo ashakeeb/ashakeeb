@@ -1,4 +1,3 @@
-
 package main
 
 import (
@@ -8,15 +7,13 @@ import (
 )
 
 func main() {
-
 	if len(os.Args) != 2 {
-		
 		return
 	}
 
-	num, err := strconv.Atoi(os.Args[1]) 
-	if err != nil || num <= 1 {// check if it's a valid integer and greater than 1
-	
+	num, err := strconv.Atoi(os.Args[1])
+	if err != nil || num <= 1 { // check if it's a valid integer and greater than 1
+
 		return
 	}
 
@@ -35,6 +32,6 @@ func main() {
 		}
 	}
 
-	fmt.Println() // if fmt.Println() inside the outter loop the output is wrong. 
-				// It must be outside the loop to print the entire factorization on one line
+	fmt.Println() // if fmt.Println() inside the outter loop the output is wrong.
+	// It must be outside the loop to print the entire factorization on one line
 }

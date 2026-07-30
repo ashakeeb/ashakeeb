@@ -1,10 +1,7 @@
 package piscine
-import (
-
-)
 
 func Atoi(s string) int {
- if s == "" {
+	if s == "" {
 		return 0
 	}
 
@@ -15,7 +12,7 @@ func Atoi(s string) int {
 	// Check for optional sign
 	if s[0] == '-' {
 		sign = -1 // store neg - for final use
-		start = 1 //skip - start from S[1]
+		start = 1 // skip - start from S[1]
 	} else if s[0] == '+' {
 		start = 1 // skip + start from S[1]
 	}

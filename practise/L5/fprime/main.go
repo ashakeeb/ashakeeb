@@ -1,11 +1,12 @@
 package main
-import(
-	"os"
+
+import (
 	"fmt"
+	"os"
 	"strconv"
 )
 
-func main(){
+func main() {
 	if len(os.Args) != 2 {
 		return
 	}
@@ -17,18 +18,17 @@ func main(){
 	}
 
 	n := num
-	first:= true
+	first := true
 
 	for i := 2; i <= n; i++ {
-
 		for num%i == 0 {
 			if !first {
 				fmt.Print("*")
 			}
 
 			fmt.Print(i)
-			first= false
-			num/=i
+			first = false
+			num /= i
 		}
 	}
 	fmt.Println()

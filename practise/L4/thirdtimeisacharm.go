@@ -5,13 +5,11 @@ func ThirdTimeIsACharm(str string) string {
 		return "\n"
 	}
 
-	res:=""
+	res := ""
 
-	for i :=2; i <len(str); i+=3{
-
-		res+= string(str[i])
+	for i := 2; i < len(str); i += 3 {
+		res += string(str[i])
 	}
 
 	return res + "\n"
-
 }

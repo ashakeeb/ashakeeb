@@ -1,9 +1,5 @@
 package piscine
 
-import (
-	
-)
-
 func CamelToSnakeCase(s string) string {
 	if s == "" {
 		return ""
@@ -14,7 +10,7 @@ func CamelToSnakeCase(s string) string {
 		c := s[i]
 
 		// only letters allowed
-		if  c >= '0' && c <= '9'  {
+		if c >= '0' && c <= '9' {
 			return s
 		}
 
@@ -44,4 +40,3 @@ func CamelToSnakeCase(s string) string {
 
 	return result
 }
-

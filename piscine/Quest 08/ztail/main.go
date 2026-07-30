@@ -27,8 +27,7 @@ func main() {
 			fmt.Println("==> " + name + " <==")
 		}
 
-	data, err := os.ReadFile(name)
-
+		data, err := os.ReadFile(name)
 		if err != nil {
 			fmt.Println(err)
 			errorFound = true
@@ -40,7 +39,7 @@ func main() {
 			start = 0
 		}
 
-	fmt.Print(string(data[start:]))
+		fmt.Print(string(data[start:]))
 	}
 
 	if errorFound {

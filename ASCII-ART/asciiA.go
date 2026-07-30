@@ -29,8 +29,8 @@ func asciiArt() {
 		fmt.Print(string(data[i])) // left edge
 
 		for j := 0; j < 4; j++ {
-		fmt.Print(" ")
-}
+			fmt.Print(" ")
+		}
 
 		fmt.Print(string(data[i])) // right edge
 		fmt.Println()
@@ -40,5 +40,4 @@ func asciiArt() {
 			fmt.Print(string(data[i]))
 		}
 	}
-	
 }

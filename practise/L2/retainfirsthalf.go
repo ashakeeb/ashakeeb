@@ -1,8 +1,6 @@
 package practise
-import()
 
 func RetainFirstHalf(str string) string {
-
 	if len(str) == 0 {
 		return ""
 	}
@@ -12,8 +10,7 @@ func RetainFirstHalf(str string) string {
 
 	r := []rune(str)
 
-	end := len(r)/2
+	end := len(r) / 2
 
 	return string(r[:end])
-
 }

@@ -6,7 +6,6 @@ import (
 )
 
 func main() {
-
 	// Show help if no arguments
 	if len(os.Args) == 1 {
 		printHelp()

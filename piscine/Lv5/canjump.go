@@ -1,7 +1,7 @@
 package piscine
-import(
+
+import (
 	"fmt"
-	
 )
 
 func CanJump(input []uint) bool {
@@ -23,7 +23,7 @@ func CanJump(input []uint) bool {
 			return false
 		}
 
-		pos = pos+ int(input[pos])
+		pos = pos + int(input[pos])
 	}
-	return false // when loop never reached the finished 
+	return false // when loop never reached the finished
 }

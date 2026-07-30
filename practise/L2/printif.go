@@ -1,8 +1,6 @@
 package practise
-import()
 
 func PrintIf(str string) string {
-
 	if len(str) == 0 {
 		return "G\n"
 	}
@@ -12,5 +10,4 @@ func PrintIf(str string) string {
 	}
 
 	return "Invalid Input\n"
-
 }

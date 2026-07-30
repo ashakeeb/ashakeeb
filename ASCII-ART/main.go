@@ -1,4 +1,3 @@
-	
 package main
 
 import (
@@ -8,12 +7,11 @@ import (
 )
 
 func main() {
-	if len(os.Args) !=2 {
+	if len(os.Args) != 2 {
 		fmt.Println("Usage: go run main.go <text>")
 		return
 	}
-	
-	
+
 	// Read banner file
 	data, err := os.ReadFile("thinkertoy.txt")
 	if err != nil {
@@ -23,9 +21,8 @@ func main() {
 
 	font := strings.Split(string(data), "\n")
 
-	input := os.Args[1] 
-	
-	
+	input := os.Args[1]
+
 	var rows [8]string
 
 	for i := 0; i < len(input); i++ {

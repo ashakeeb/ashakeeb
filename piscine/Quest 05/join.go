@@ -1,20 +1,20 @@
 package piscine
-import(
-	//"strings"
+
+import (
+// "strings"
 )
 
-
 func Join(strs []string, sep string) string {
-res := ""
+	res := ""
 
-    for i, word := range strs {
-        res += word
-        if i != len(strs)-1 { // add space except after the last word
-            res += sep
-        }
-    }
+	for i, word := range strs {
+		res += word
+		if i != len(strs)-1 { // add space except after the last word
+			res += sep
+		}
+	}
 
-    return res
+	return res
 }
 
 //  Using pre-defined func "strings"

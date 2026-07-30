@@ -1,27 +1,26 @@
 package practise
-import(
+
+import (
 	"fmt"
 )
 
 func Chunk(slice []int, size int) {
-
-	if size == 0 || slice== nil{
+	if size == 0 || slice == nil {
 		fmt.Println()
 		return
 
 	}
-	chunk:=[][]int{}
+	chunk := [][]int{}
 
-	for i:=0; i < len(slice); i+=size {
+	for i := 0; i < len(slice); i += size {
 
-		end := i+ size
+		end := i + size
 
-		if end > len(slice){
+		if end > len(slice) {
 			end = len(slice)
 		}
 		chunk = append(chunk, slice[i:end])
 	}
 
 	fmt.Println(chunk)
-
 }

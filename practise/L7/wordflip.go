@@ -1,42 +1,40 @@
 package piscine
-import(
 
+import (
 	"strings"
 )
 
-func WordFlip(str string) string{
-
-if len(str) == 0 {
-	return "Invalid Output\n"
-
-} 
- //1. Trim spaces
-
- str = strings.TrimSpace(str)
- if str == "" {
-    return "\n"
-}
-//2. Split and clean
-
- parts := strings.Split(str, " ")
- words := []string{}
- 
- for _, w := range parts {
-	if w != "" {
-		words = append(words, w)
+func WordFlip(str string) string {
+	if len(str) == 0 {
+		return "Invalid Output\n"
 	}
- }
+	// 1. Trim spaces
 
- //3. Flipping words
+	str = strings.TrimSpace(str)
+	if str == "" {
+		return "\n"
+	}
+	// 2. Split and clean
 
- for i :=0; i < len(words)/2; i++ { // upto half i.e i=0 and i=1
-	j := len(words) -1 - i
+	parts := strings.Split(str, " ")
+	words := []string{}
 
-	words[i], words[j] = words[j], words[i]
+	for _, w := range parts {
+		if w != "" {
+			words = append(words, w)
+		}
+	}
 
- }
- // 4 print the words
-res := ""
+	// 3. Flipping words
+
+	for i := 0; i < len(words)/2; i++ { // upto half i.e i=0 and i=1
+		j := len(words) - 1 - i
+
+		words[i], words[j] = words[j], words[i]
+
+	}
+	// 4 print the words
+	res := ""
 
 	for i, w := range words {
 		res += w
@@ -44,6 +42,6 @@ res := ""
 			res += " "
 		}
 	}
- 
-return res + "\n"
+
+	return res + "\n"
 }

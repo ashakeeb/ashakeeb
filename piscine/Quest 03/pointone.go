@@ -1,9 +1,5 @@
-package piscine 
-import (
-
-)
+package piscine
 
 func PointOne(n *int) {
-
 	*n = 1
 }

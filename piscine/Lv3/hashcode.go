@@ -14,34 +14,26 @@
 
 // 👉 Printable ASCII characters are from 33 to 126
 
-
 package piscine
-import (
-)
 
-func HashCode(dec string) string {                          
+func HashCode(dec string) string {
+	if dec == "" {
+		return ""
+	}
 
-if dec == "" {
-return ""
+	result := ""
+	length := len(dec)
 
+	for _, ch := range dec {
+
+		hash := (int(ch) + length) % 127
+
+		if hash < 32 {
+			hash = hash + 33
+		}
+
+		result += string(rune(hash))
+	}
+
+	return result
 }
-
-result := ""
-length := len(dec)
-
-for _, ch := range dec {
-
- hash := (int(ch) + length) % 127
-
-    if hash < 32 {
-        hash = hash +33
-    }
-
-        result +=  string(rune(hash))
-}
-
-return result
-
-}
-
-

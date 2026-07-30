@@ -1,11 +1,6 @@
 package piscine
-import (
 
-
-)
 func IsPrime(nb int) bool {
-
-	
 	if nb < 2 {
 		return false
 	}

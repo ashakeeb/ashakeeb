@@ -22,4 +22,3 @@ func SplitWhiteSpaces(s string) []string {
 
 	return words
 }
-

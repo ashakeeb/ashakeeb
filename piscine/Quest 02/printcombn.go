@@ -30,4 +30,3 @@ func printComb(digits []int, pos, start, n int) {
 		printComb(digits, pos+1, i+1, n)
 	}
 }
-

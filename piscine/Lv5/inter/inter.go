@@ -2,12 +2,13 @@ package main
 
 import (
 	"os"
+
 	"github.com/01-edu/z01"
 )
 
 func NoDuplicates(s string) []rune {
 	seen := make(map[rune]bool)
-	res:=[]rune{}
+	res := []rune{}
 
 	for _, ch := range s {
 		if !seen[ch] {
@@ -33,8 +34,6 @@ func main() {
 		for _, c := range r2 {
 			if r == c {
 				z01.PrintRune(r)
-				
-			
 			}
 		}
 	}

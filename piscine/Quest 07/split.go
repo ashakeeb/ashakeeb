@@ -1,7 +1,10 @@
 package piscine
-import(
-  "fmt")
-  func Split(s, sep string) []string {
+
+import (
+	"fmt"
+)
+
+func Split(s, sep string) []string {
 	var result []string
 	start := 0
 
@@ -18,7 +21,6 @@ import(
 }
 
 func main() {
-    s := "HelloHAhowHAareHAyou?"
-    fmt.Printf("%#v\n", Split(s, "HA"))
+	s := "HelloHAhowHAareHAyou?"
+	fmt.Printf("%#v\n", Split(s, "HA"))
 }
-  

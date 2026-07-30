@@ -1,20 +1,13 @@
 package piscine
-import(
-
-)
 
 func ToLower(s string) string {
-	res:= ""
+	res := ""
 
 	for _, ch := range s {
-		
-		if ch >= 'A' && ch <= 'Z'{
-
-		res+= string(ch + 32)
-
+		if ch >= 'A' && ch <= 'Z' {
+			res += string(ch + 32)
 		} else {
-
-		res+= string(ch)
+			res += string(ch)
 		}
 	}
 

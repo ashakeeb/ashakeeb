@@ -1,9 +1,6 @@
 package piscine
 
-import ()
-
 func FirstRune(s string) rune {
-
 	letter := []rune(s) // change string to slice rune
 
 	return letter[0] // return index 0

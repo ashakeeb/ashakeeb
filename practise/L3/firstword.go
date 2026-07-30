@@ -1,22 +1,17 @@
-
 package practise
-import()
 
 func FirstWord(s string) string {
+	res := ""
 
-
-	res:= ""
-
-	for i := 0; i <len(s); i++{
-		if s[i] != ' '{
-
-			res+= string(s[i])
+	for i := 0; i < len(s); i++ {
+		if s[i] != ' ' {
+			res += string(s[i])
 		}
 
-		if s[i] == ' ' && res != ""{
+		if s[i] == ' ' && res != "" {
 			break
 		}
 	}
 
-  return res + "\n"
+	return res + "\n"
 }

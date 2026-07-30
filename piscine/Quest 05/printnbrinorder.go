@@ -1,11 +1,12 @@
 package piscine
-import(
-	"github.com/01-edu/z01"
 
+import (
+	"github.com/01-edu/z01"
 )
+
 func PrintNbrInOrder(n int) {
 	if n < 0 {
-		return 
+		return
 	}
 
 	if n == 0 {
@@ -13,7 +14,7 @@ func PrintNbrInOrder(n int) {
 		return
 	}
 
-	var count [10]int 
+	var count [10]int
 
 	for n > 0 {
 		digit := n % 10
@@ -21,14 +22,10 @@ func PrintNbrInOrder(n int) {
 		n = n / 10
 	}
 
-	for i:= 0; i <= 9; i++ {
+	for i := 0; i <= 9; i++ {
 		for count[i] > 0 {
 			z01.PrintRune(rune('0' + i))
 			count[i]-- // pring in ascending order because n = 321 deceding order
 		}
-	
 	}
-
-
-
 }

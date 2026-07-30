@@ -27,14 +27,14 @@ func main() {
 
 		// Must start with '-'
 		if len(arg) < 2 || arg[0] != '-' {
-			    printInvalid()
-			    return
-			}
-			
-			if arg[1] == 'h' {
-			    printHelp()
-			    return
-			}
+			printInvalid()
+			return
+		}
+
+		if arg[1] == 'h' {
+			printHelp()
+			return
+		}
 
 		// Read every option after '-'
 		for i := 1; i < len(arg); i++ {

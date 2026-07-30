@@ -1,22 +1,24 @@
 package main
-import(
+
+import (
 	"os"
+
 	"github.com/01-edu/z01"
 )
 
-func main(){
-	if len(os.Args) !=3{
+func main() {
+	if len(os.Args) != 3 {
 		return
 	}
 
-	s1:= os.Args[1]
-	s2:= os.Args[2]
-	
-	i:=0 
+	s1 := os.Args[1]
+	s2 := os.Args[2]
 
-	for j:=0; j < len(s2); j++{
+	i := 0
 
-		if s1[i]== s2[j]{
+	for j := 0; j < len(s2); j++ {
+
+		if s1[i] == s2[j] {
 			i++
 		}
 		if i == len(s1) {
@@ -26,8 +28,7 @@ func main(){
 	}
 	if i == len(s1) {
 		z01.PrintRune('1')
-
-	}else{
+	} else {
 		z01.PrintRune('0')
 	}
 	z01.PrintRune('\n')

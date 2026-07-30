@@ -2,9 +2,9 @@ package main
 
 import (
 	"os"
-	
-	"github.com/01-edu/z01"
 	"strconv"
+
+	"github.com/01-edu/z01"
 )
 
 func main() {
@@ -15,7 +15,7 @@ func main() {
 	}
 
 	num, err := strconv.Atoi(os.Args[1]) // changing from string to integer
-		if err != nil || num <= 1 {
+	if err != nil || num <= 1 {
 		z01.PrintRune('0')
 		z01.PrintRune('\n')
 		return
@@ -24,7 +24,7 @@ func main() {
 	sum := 0
 	for j := num; j >= 2; j-- {
 		if Isprime(j) {
-			sum= sum + j
+			sum = sum + j
 		}
 	}
 	str := strconv.Itoa(sum)
@@ -47,7 +47,3 @@ func Isprime(n int) bool {
 	}
 	return true
 }
-
-
-
-

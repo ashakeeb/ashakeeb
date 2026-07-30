@@ -1,16 +1,10 @@
 package piscine
-import(
-
-)
 
 func StrLen(s string) int {
-
-	count :=0
+	count := 0
 
 	for range s {
-
-		count ++
+		count++
 	}
- return count 
-
+	return count
 }

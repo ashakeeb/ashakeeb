@@ -1,16 +1,16 @@
 package piscine
 
-func Slice(a []string, nbrs... int) []string {
-
+func Slice(a []string, nbrs ...int) []string {
 	if len(nbrs) == 0 {
-	return a }
+		return a
+	}
 
 	from := nbrs[0]
 
 	if from < 0 {
 		from = len(a) + from
 	}
-	if from < 0 || from > len(a){
+	if from < 0 || from > len(a) {
 		return a
 	}
 	if len(nbrs) == 1 {
@@ -28,9 +28,9 @@ func Slice(a []string, nbrs... int) []string {
 		return []string(nil)
 	}
 	return a[from:to]
-	}
-	
-//Slice(a)				Returns the whole slice.
-//Slice(a, start)		Returns a[start:], handling negative indexes.
-//Slice(a, start, end)	Returns a[start:end], handling negative indexes 
+}
+
+// Slice(a)				Returns the whole slice.
+// Slice(a, start)		Returns a[start:], handling negative indexes.
+// Slice(a, start, end)	Returns a[start:end], handling negative indexes
 // 						and returning nil if start > end.

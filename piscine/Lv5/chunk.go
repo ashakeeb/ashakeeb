@@ -8,7 +8,7 @@ func Chunk(slice []int, size int) {
 		return // stop compiler panic
 	}
 
-	chunks:= [][]int{}
+	chunks := [][]int{}
 
 	for i := 0; i < len(slice); i += size {
 		end := i + size
@@ -16,7 +16,7 @@ func Chunk(slice []int, size int) {
 			end = len(slice)
 		}
 		chunks = append(chunks, slice[i:end])
-	
+
 	}
 	fmt.Println(chunks)
 }

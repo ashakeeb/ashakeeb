@@ -39,17 +39,13 @@ func printSolution(board *[8]int) {
 	z01.PrintRune('\n')
 }
 
-
-
-
-
 // move the below func to main.go for testing eightqueens
 // package main
 
 // import (
-	
+
 // 	"my-piscine/piscine"
-	
+
 // )
 
 // func main() {

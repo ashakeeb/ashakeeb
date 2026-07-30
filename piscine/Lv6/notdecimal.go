@@ -13,12 +13,12 @@ func NotDecimal(dec string) string {
 	original := dec // save an original copy of string dec keep first code.. no error
 
 	negative := false // check for minus '-' integer like "-19.525856"
-		if dec[0]== '-'{
+	if dec[0] == '-' {
 		negative = true
-		dec = dec[1:]// new dec start from index 1....and so on
-			}
+		dec = dec[1:] // new dec start from index 1....and so on
+	}
 
-	dotNum := 0 // numders of dots found
+	dotNum := 0    // numders of dots found
 	dotIndex := -1 // dot no found use -1
 
 	for i := 0; i < len(dec); i++ {
@@ -43,9 +43,9 @@ func NotDecimal(dec string) string {
 		}
 	}
 
-	if allZeros {// decimal all zeros i.e. 1.000000
+	if allZeros { // decimal all zeros i.e. 1.000000
 
-	return  intPart + "\n"
+		return intPart + "\n"
 	}
 
 	num := 0
@@ -53,7 +53,7 @@ func NotDecimal(dec string) string {
 	for _, ch := range dec {
 		if ch == '.' {
 			continue
-		} 
+		}
 		if ch < '0' || ch > '9' {
 			return original + "\n"
 		}

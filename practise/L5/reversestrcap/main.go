@@ -1,38 +1,40 @@
 package main
-import(
+
+import (
 	"os"
-"github.com/01-edu/z01"
+
+	"github.com/01-edu/z01"
 )
-func main(){
+
+func main() {
 	if len(os.Args) < 2 {
 		return
 	}
 
-	for arg:=1 ; arg < len(os.Args); arg++ {
-		s:= os.Args[arg]
+	for arg := 1; arg < len(os.Args); arg++ {
+		s := os.Args[arg]
 
-		res:= ""
+		res := ""
 
-		for i :=0; i <len(s); i++{
+		for i := 0; i < len(s); i++ {
 			c := s[i]
 
-			if c >= '0' && c <= '9'{
-				res+= string(c)
-
-			}else if i== len(s)-1 || s[i+1] == ' ' {
+			if c >= '0' && c <= '9' {
+				res += string(c)
+			} else if i == len(s)-1 || s[i+1] == ' ' {
 				if c >= 'a' && c <= 'z' {
-					c = c -32
+					c = c - 32
 				}
-				res+= string(c)
-			}else {
-				if c >= 'A' && c <= 'Z'{
+				res += string(c)
+			} else {
+				if c >= 'A' && c <= 'Z' {
 					c = c + 32
 				}
-				res+= string(c)
-			}	
+				res += string(c)
+			}
 
 		}
-		for _, r:= range res {
+		for _, r := range res {
 			z01.PrintRune(r)
 		}
 		z01.PrintRune('\n')

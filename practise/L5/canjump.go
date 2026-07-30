@@ -1,7 +1,4 @@
 package practise
-import(
-	
-)
 
 func CanJump(input []uint) bool {
 	if len(input) == 0 {
@@ -11,16 +8,16 @@ func CanJump(input []uint) bool {
 		return true
 	}
 
-	maxReach := 0
+	j := 0
 
-	for maxReach < len(input){ // loop through Jump values not i:=......
-		if  maxReach == len(input)-1{
+	for j < len(input) { // loop through Jump values not i:=......
+		if j == len(input)-1 {
 			return true
 		}
-		if input[maxReach] == 0 {
+		if input[j] == 0 {
 			return false
 		}
-		maxReach += int(input[maxReach])
+		j += int(input[j])
 	}
 
 	return false
