@@ -1,30 +1,30 @@
-package reloaded
+package main
 
 import (
-	//"fmt"
-	//"os"
+	"fmt"
+	"os"
 	"strconv"
 )
 
-// func main() {
-// 	if len(os.Args) != 3 {
-// 		fmt.Println("Usage: go run . input.txt output.txt")
-// 		return
-// 	}
+func main() {
+	if len(os.Args) != 3 {
+		fmt.Println("Usage: go run . input.txt output.txt")
+		return
+	}
 
-// 	file, err := os.ReadFile(os.Args[1])
-// 	if err != nil {
-// 		fmt.Println("Error reading file:", err)
-// 		return
-// 	}
+	file, err := os.ReadFile(os.Args[1])
+	if err != nil {
+		fmt.Println("Error reading file:", err)
+		return
+	}
 
-// 	output := Process(string(file))
+	output := Process(string(file))
 
-// 	err = os.WriteFile(os.Args[2], []byte(output+"\n"), 0o644)
-// 	if err != nil {
-// 		fmt.Println("Error writing file:", err)
-// 	}
-// }
+	err = os.WriteFile(os.Args[2], []byte(output+"\n"), 0o644)
+	if err != nil {
+		fmt.Println("Error writing file:", err)
+	}
+}
 
 func Process(a string) string {
 	res := ""
