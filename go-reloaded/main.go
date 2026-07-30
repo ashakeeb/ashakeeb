@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"os"
 	"strconv"
-	"strings"
 )
 
 func main() {
@@ -13,13 +12,13 @@ func main() {
 		return
 	}
 
-	data, err := os.ReadFile(os.Args[1])
+	file, err := os.ReadFile(os.Args[1])
 	if err != nil {
 		fmt.Println("Error reading file:", err)
 		return
 	}
 
-	output := Process(string(data))
+	output := Process(string(file))
 
 	err = os.WriteFile(os.Args[2], []byte(output+"\n"), 0o644)
 	if err != nil {
@@ -27,291 +26,378 @@ func main() {
 	}
 }
 
-// Helper functions
-func capitalize(s string) string {
-	if len(s) == 0 {
-		return s
-	}
-
-	var result string
-
-	for i, ch := range s {
-		if i == 0 && ch >= 'a' && ch <= 'z' { // capitalize first letter
-			result += string(ch - 32)
-		} else {
-			result += string(ch)
-		}
-	}
-
-	return result
-}
-
-func isPunctuation(s string) bool {
-	return s == "." ||
-		s == "," ||
-		s == "!" ||
-		s == "?" ||
-		s == ":" ||
-		s == ";"
-}
-
-func tokenize(text string) []string { // split text into tokens (words, punctuation, commands)
-	var tokens []string
-	current := ""
-
-	for i := 0; i < len(text); i++ {
-		c := text[i]
-
-		// command (hex, bin, cap, up, low)
-		if c == '(' {
-			if current != "" {
-				tokens = append(tokens, current) // add current word (it) token before command
-				current = ""
-			}
-
-			cmd := ""
-			for i < len(text) {
-				cmd += string(text[i]) // build command token
-
-				if text[i] == ')' { // end of command
-					break
-				}
-				i++
-			}
-
-			tokens = append(tokens, cmd) // add command as a token ex. "(cap, 3)"
-			continue                     // continue to next character after processing command.
-			// This ensures that the command is treated as a single token and not split into multiple tokens.
-			// For example, without this continue, "(cap, 3)" might be split into "(", "cap", ",", "3", ")" which would break the intended functionality.
-
-		}
-
-		// punctuation
-		if strings.ContainsRune(".,!?;:", rune(c)) {
-			if current != "" {
-				tokens = append(tokens, current) // add current token before punctuation
-				current = ""
-			}
-
-			tokens = append(tokens, string(c)) // add punctuation as a token
-			continue
-		}
-		if c == '"' { // double quote
-			if current != "" {
-				tokens = append(tokens, current)
-				current = ""
-			}
-
-			tokens = append(tokens, "\"") // add double quote as a token
-			continue
-		}
-
-		if c == '\n' { // newline
-			if current != "" {
-				tokens = append(tokens, current) // add current token before newline
-				current = ""
-
-			}
-
-			tokens = append(tokens, "\n") // add newline as a token
-			continue
-		}
-		if c == '\'' { // single quote
-			if current != "" {
-				tokens = append(tokens, current)
-				current = ""
-			}
-
-			tokens = append(tokens, "'")
-			continue
-		}
-
-		if c == ' ' || c == '\t' { // space or tab
-			if current != "" {
-				tokens = append(tokens, current)
-				current = ""
-			}
-			continue
-		}
-
-		current += string(c) // build current token (word)
-	}
-
-	if current != "" { // add last token if exists ex. "test" at the end of "this is a test."
-		tokens = append(tokens, current)
-	}
-
-	return tokens // return list of tokens ex. ["Hello", ",", "world", "!", "\n", "(cap)", "this", "is", "a", "test", "."]
-}
-
-func Process(text string) string {
-	words := tokenize(string(text)) //
-
-	var result []string
-
-	for i := 0; i < len(words); i++ {
-		word := words[i] // current token
-
-		switch word {
-
-		case "(cap)":
-			if len(result) > 0 {
-				result[len(result)-1] = // modify last word in result
-				capitalize(result[len(result)-1]) // capitalize last word
-			}
-
-			continue
-
-		case "(up)":
-			if len(result) > 0 {
-				result[len(result)-1] = strings.ToUpper(result[len(result)-1]) // uppercase last word
-			}
-			continue
-
-		case "(low)":
-			if len(result) > 0 {
-				result[len(result)-1] = strings.ToLower(result[len(result)-1]) // lowercase last word
-			}
-			continue
-
-		case "(hex)":
-			if len(result) > 0 {
-				n, err := strconv.ParseInt(result[len(result)-1], 16, 64) // parse as hex
-				if err == nil {
-					result[len(result)-1] = strconv.FormatInt(n, 10) // convert to decimal string
-				}
-			}
-			continue
-
-		case "(bin)":
-			if len(result) > 0 {
-				n, err := strconv.ParseInt(result[len(result)-1], 2, 64) // parse as binary
-				if err == nil {
-					result[len(result)-1] = strconv.FormatInt(n, 10) // convert to decimal string
-				}
-			}
-			continue
-		}
-
-		if strings.HasPrefix(word, "(cap, ") { // e.g. (cap, 3)
-			numStr := strings.TrimSuffix( // remove prefix and suffix to get the number
-				strings.TrimPrefix(word, "(cap, "), // remove "(cap, "
-				")",
-			)
-
-			n, err := strconv.Atoi(numStr) // convert number string to int
-			if err == nil {
-				start := len(result) - n // calculate starting index
-				if start < 0 {           // if start is negative, set to 0 to avoid out of range
-					start = 0
-				}
-
-				for j := start; j < len(result); j++ { // range from start to end of result
-					result[j] = capitalize(result[j]) // capitalize each word in the range
-				}
-			}
-			continue
-		}
-
-		if strings.HasPrefix(word, "(up, ") {
-			numStr := strings.TrimSuffix(
-				strings.TrimPrefix(word, "(up, "),
-				")",
-			)
-
-			n, err := strconv.Atoi(numStr)
-			if err == nil {
-				start := len(result) - n
-				if start < 0 {
-					start = 0
-				}
-
-				for j := start; j < len(result); j++ {
-					result[j] = strings.ToUpper(result[j])
-				}
-			}
-			continue
-		}
-
-		if strings.HasPrefix(word, "(low, ") {
-			numStr := strings.TrimSuffix(
-				strings.TrimPrefix(word, "(low, "),
-				")",
-			)
-
-			n, err := strconv.Atoi(numStr)
-			if err == nil {
-				start := len(result) - n
-				if start < 0 {
-					start = 0
-				}
-
-				for j := start; j < len(result); j++ {
-					result[j] = strings.ToLower(result[j])
-				}
-			}
-			continue
-		}
-
-		result = append(result, word) // add current word to result (after processing commands)
-	}
-
-	for i := 0; i < len(result)-1; i++ { // check for "a" followed by a word starting with a vowel
-
-		if strings.ToLower(result[i]) == "a" && len(result[i+1]) > 0 { // current word is "a" and next word is not empty
-
-			first := strings.ToLower(string(result[i+1][0])) // inspect first letter of next word and convert to lowercase for comparison
-
-			if first == "a" || // if first letter is a vowel
-				first == "e" ||
-				first == "i" ||
-				first == "o" ||
-				first == "u" {
-
-				if result[i] == "A" {
-					result[i] = "An"
-				} else {
-					result[i] = "an"
-				}
-			}
-		}
-	}
-
+func Process(a string) string {
+	res := ""
 	inQuote := false
-	output := ""
 
-	for i, token := range result {
+	for i := 0; i < len(a); i++ {
 
-		if token == "'" { // toggle inQuote state
-			if !inQuote {
-				// opening quote
-				if i > 0 && result[i-1] != "\n" { // add space before opening quote if previous token is not a newline
-					output += " "
-				}
-				output += "'" // add opening quote
-				inQuote = true
+		cmd, skip := command(a, i)
+
+		if skip > 0 {
+
+			// (cap, 6)
+			// Capitalize first letter of 6 previous word
+			if cmd == "cap" && skip == 8 {
+				words := int(a[i+6] - '0')
+				res = capitalized(res, words)
+
 			} else {
-				// closing quote
-				output += "'"
-				inQuote = false // add closing quote
+				// (cap)
+				// Capitalize first letter of previous word
+				for len(res) > 0 && res[len(res)-1] == ' ' {
+					res = res[:len(res)-1]
+				}
+				start, _ := findPreviousWord(res) // no need end
+
+				if start < len(res) &&
+					res[start] >= 'a' &&
+					res[start] <= 'z' {
+
+					res = res[:start] + string(res[start]-32) + res[start+1:]
+				}
+				// (up)
+				// capitalize whole word
+				if cmd == "up" && skip == 4 {
+					for j := start; j < len(res) && res[j] != ' '; j++ {
+						if res[j] >= 'a' && res[j] <= 'z' {
+							res = res[:j] + string(res[j]-32) + res[j+1:]
+						}
+					}
+				}
+				// (up, 2)
+				if cmd == "up" && skip == 7 {
+					words := int(a[i+5] - '0')
+					res = uppercaseWords(res, words)
+				}
+
 			}
+			// (low, 3)
+			// Lowercase first letter of previous word
+			if cmd == "low" && skip == 8 {
+				words := int(a[i+6] - '0')
+				res = lowercase(res, words)
+
+			}
+			// (hex)
+			// Hexadecimal to decimal
+			if cmd == "hex" && skip == 5 {
+
+				start, end := findPreviousWord(res) //needs end
+
+				hexWord := res[start : end+1]
+				decimal := HexToDecimal(hexWord)
+
+				res = res[:start] + strconv.Itoa(decimal)
+			}
+
+			// (bin)
+			// Decimal to binary
+			if cmd == "bin" && skip == 5 {
+
+				start, end := findPreviousWord(res)
+
+				binWord := res[start : end+1] // end+1 == 16 ->> len(a)-1 +1 = 15 position
+				decimal := BinaryToDecimal(binWord)
+
+				res = res[:start] + strconv.Itoa(decimal)
+			}
+
+			// skip command
+			i += skip - 1
 			continue
 		}
+		//Changing a to an and handling punctuations and single quotation ''
+		start, end := findPreviousWord(res)
+		word := res[start : end+1]
 
-		if token == `"` { // double quote, toggle inQuote state
-			output += token
-			continue
-		}
-		if i > 0 &&
-			result[i-1] != "\n" && // previous token is not a newline
-			result[i-1] != "'" && // previous token is not a single quote
-			result[i-1] != `"` && // previous token is not a double quote
-			!isPunctuation(token) { // current token is not punctuation
-			output += " " // add space before token
+		if i < len(a) { // stop out of range
+			switch a[i] {
+			case 'a', 'e', 'i', 'o', 'u',
+				'A', 'E', 'I', 'O', 'U':
+
+				switch word {
+				case "a":
+					res = res[:start] + "an" + res[end+1:]
+				case "A":
+					res = res[:start] + "An" + res[end+1:]
+				}
+
+			case '.', ',', '!', '?', ':', ';':
+				// Remove spaces before punctuation
+				for len(res) > 0 && res[len(res)-1] == ' ' {
+					res = res[:len(res)-1]
+				}
+
+				res += string(a[i])
+
+				if i+1 < len(a) &&
+					a[i+1] != ' ' &&
+					a[i+1] != '.' &&
+					a[i+1] != ',' &&
+					a[i+1] != '!' &&
+					a[i+1] != '?' &&
+					a[i+1] != ':' &&
+					a[i+1] != ';' {
+
+					res += " "
+				}
+				continue
+
+			case '\'': // single quotation
+				if !inQuote {
+					// Opening quote
+
+					res += "'"
+
+					// Skip spaces after the opening quote
+					for i+1 < len(a) && a[i+1] == ' ' {
+						i++
+					}
+
+					inQuote = true
+
+				} else {
+					// Closing quote
+
+					// Remove spaces before the closing quote
+					for len(res) > 0 && res[len(res)-1] == ' ' {
+						res = res[:len(res)-1]
+					}
+
+					res += "'"
+					inQuote = false
+				}
+
+				continue
+			}
+
 		}
 
-		output += token // add current token
+		res += string(a[i])
 	}
 
-	return output
+	return res
+}
+
+func capitalized(res string, count int) string {
+	end := len(res) - 1
+
+	for count > 0 && end >= 0 {
+
+		// skip spaces
+		for end >= 0 && res[end] == ' ' {
+			end--
+		}
+
+		// find start of word
+		start := end
+		for start >= 0 && res[start] != ' ' {
+			start--
+		}
+		start++
+
+		// capitalize first letter
+		if res[start] >= 'a' && res[start] <= 'z' {
+			res = res[:start] + string(res[start]-32) + res[start+1:]
+		}
+
+		// move before this word
+		end = start - 1
+
+		count--
+	}
+
+	return res
+}
+func lowercase(res string, count int) string {
+	end := len(res) - 1
+
+	for count > 0 && end >= 0 {
+
+		// skip spaces
+		for end >= 0 && res[end] == ' ' {
+			end--
+		}
+
+		// find start of word
+		start := end
+		for start >= 0 && res[start] != ' ' {
+			start--
+		}
+		start++
+
+		// lowercase whole word
+		for j := start; j <= end; j++ {
+			if res[j] >= 'A' && res[j] <= 'Z' {
+				res = res[:j] + string(res[j]+32) + res[j+1:]
+			}
+		}
+
+		// move before this word
+		end = start - 1
+
+		count--
+	}
+
+	return res
+}
+func HexToDecimal(hex string) int {
+	res := 0
+	for _, ch := range hex {
+		res *= 16
+		if ch >= '0' && ch <= '9' {
+			res += int(ch - '0')
+		} else if ch >= 'A' && ch <= 'F' {
+			res += int(ch-'A') + 10
+		} else if ch >= 'a' && ch <= 'f' {
+			res += int(ch-'a') + 10
+		}
+	}
+	return res
+
+}
+func command(a string, i int) (string, int) {
+	// (cap)
+	if i+4 < len(a) && // i offset at 0 so --> 0 1 2 3 4 = (cap)
+		a[i] == '(' &&
+		a[i+1] == 'c' &&
+		a[i+2] == 'a' &&
+		a[i+3] == 'p' &&
+		a[i+4] == ')' {
+		return "cap", 5
+	}
+
+	// (cap, 6)
+	if i+7 < len(a) &&
+		a[i] == '(' &&
+		a[i+1] == 'c' &&
+		a[i+2] == 'a' &&
+		a[i+3] == 'p' &&
+		a[i+4] == ',' &&
+		a[i+5] == ' ' &&
+		a[i+6] >= '1' &&
+		a[i+6] <= '9' &&
+		a[i+7] == ')' {
+		return "cap", 8
+	}
+
+	// (up)
+	if i+3 < len(a) &&
+		a[i] == '(' &&
+		a[i+1] == 'u' &&
+		a[i+2] == 'p' &&
+		a[i+3] == ')' {
+		return "up", 4
+	}
+
+	// (up, 2)
+	if i+7 < len(a) &&
+		a[i] == '(' &&
+		a[i+1] == 'u' &&
+		a[i+2] == 'p' &&
+		a[i+3] == ',' &&
+		a[i+4] == ' ' &&
+		a[i+5] >= '1' &&
+		a[i+5] <= '9' &&
+		a[i+6] == ')' {
+		return "up", 7
+	}
+	// (low, 3)
+	if i+7 < len(a) &&
+		a[i] == '(' &&
+		a[i+1] == 'l' &&
+		a[i+2] == 'o' &&
+		a[i+3] == 'w' &&
+		a[i+4] == ',' &&
+		a[i+5] == ' ' &&
+		a[i+6] >= '1' &&
+		a[i+6] <= '9' &&
+		a[i+7] == ')' {
+		return "low", 8
+	}
+
+	// (hex)
+	if i+4 < len(a) &&
+		a[i] == '(' &&
+		a[i+1] == 'h' &&
+		a[i+2] == 'e' &&
+		a[i+3] == 'x' &&
+		a[i+4] == ')' {
+		return "hex", 5
+	}
+
+	// (bin)
+	if i+4 < len(a) &&
+		a[i] == '(' &&
+		a[i+1] == 'b' &&
+		a[i+2] == 'i' &&
+		a[i+3] == 'n' &&
+		a[i+4] == ')' {
+		return "bin", 5
+	}
+
+	return "", 0
+}
+func findPreviousWord(res string) (int, int) {
+	end := len(res) - 1
+
+	// skip spaces before command (do not delete them)
+	for end >= 0 && res[end] == ' ' {
+		end--
+	}
+
+	// find start of previous word
+	start := end
+	for start >= 0 && res[start] != ' ' {
+		start--
+	}
+	start++
+
+	return start, end
+}
+func BinaryToDecimal(bin string) int {
+	res := 0
+
+	for _, ch := range bin {
+		res *= 2
+
+		if ch == '1' {
+			res++
+		}
+	}
+
+	return res
+}
+func uppercaseWords(res string, count int) string {
+	end := len(res) - 1
+
+	for count > 0 && end >= 0 {
+
+		// Skip spaces at the end
+		for end >= 0 && res[end] == ' ' {
+			end--
+		}
+
+		// Find start of word
+		start := end
+		for start >= 0 && res[start] != ' ' {
+			start--
+		}
+		start++
+
+		// Uppercase the whole word
+		for i := start; i <= end; i++ {
+			if res[i] >= 'a' && res[i] <= 'z' {
+				res = res[:i] + string(res[i]-32) + res[i+1:]
+			}
+		}
+
+		// Move before this word
+		end = start - 1
+
+		count--
+	}
+
+	return res
 }
