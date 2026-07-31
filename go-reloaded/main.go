@@ -119,6 +119,7 @@ func Process(a string) string {
 				switch word {
 				case "a":
 					res = res[:start] + "an" + res[end+1:]
+				
 				case "A":
 					res = res[:start] + "An" + res[end+1:]
 				}
