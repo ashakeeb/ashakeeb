@@ -1,20 +1,20 @@
 package main
 
 import (
-	 "fmt"
+	// "fmt"
 
 	//"piscine/piscine/Lv5"
 	// "piscine/piscine/Lv8"
 	//"piscine/practise/L1"
-	"piscine/hackathon"
+	//"piscine/hackathon"
 )
 
 func main() {
 	
 	
-	summary := "Burger Water Carrot Coffee Water Water Chips Carrot Carrot Burger Carrot Water"
-	for index, element := range hackathon.ShoppingSummaryCounter(summary) {
-		fmt.Println(index, "=>", element)
-	}
+	//summary := "Burger Water Carrot Coffee Water Water Chips Carrot Carrot Burger Carrot Water"
+	//for index, element := range hackathon.ShoppingSummaryCounter(summary) {
+		//fmt.Println(index, "=>", element)
+	//}
 }
 

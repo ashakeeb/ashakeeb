@@ -5,7 +5,6 @@ import (
 	"os"
 	"strconv"
 )
-
 func main() {
 	if len(os.Args) != 3 {
 		fmt.Println("Usage: go run . input.txt output.txt")
@@ -25,66 +24,64 @@ func main() {
 		fmt.Println("Error writing file:", err)
 	}
 }
-
-func Process(a string) string {
+func Process(str string) string {
 	res := ""
 	inQuote := false
 
-	for i := 0; i < len(a); i++ {
+	for i := 0; i < len(str); i++ {
 
-		cmd, skip := command(a, i)
+		start, end := findPreviousWord(res) // used in all command checks
+		cmd, skip := command(str, i) // skip inter i
 
-		if skip > 0 {
+		if skip > 0 {// stop panic
 
 			// (cap, 6)
 			// Capitalize first letter of 6 previous word
 			if cmd == "cap" && skip == 8 {
-				words := int(a[i+6] - '0')
+				words := int(str[i+6] - '0')
 				res = capitalized(res, words)
 
-			} else {
-				// (cap)
-				// Capitalize first letter of previous word
+			}
+			// (cap)
+			// Capitalize first letter of previous word
+			 if cmd == "cap" && skip == 5 {
+				// Remove spaces before the word
 				for len(res) > 0 && res[len(res)-1] == ' ' {
 					res = res[:len(res)-1]
 				}
-				start, _ := findPreviousWord(res) // no need end
-
 				if start < len(res) &&
 					res[start] >= 'a' &&
 					res[start] <= 'z' {
 
 					res = res[:start] + string(res[start]-32) + res[start+1:]
 				}
-				// (up)
-				// capitalize whole word
-				if cmd == "up" && skip == 4 {
-					for j := start; j < len(res) && res[j] != ' '; j++ {
-						if res[j] >= 'a' && res[j] <= 'z' {
+			}
+			// (up)
+			// capitalize whole word
+			if cmd == "up" && skip == 4 {
+				for j := start; j < len(res) && res[j] != ' '; j++ {
+					if res[j] >= 'a' && res[j] <= 'z' {
 							res = res[:j] + string(res[j]-32) + res[j+1:]
-						}
 					}
 				}
-				// (up, 2)
-				if cmd == "up" && skip == 7 {
-					words := int(a[i+5] - '0')
-					res = uppercaseWords(res, words)
-				}
-
 			}
+			// (up, 2)
+			// capitalize 2 whole word
+			if cmd == "up" && skip == 7 {
+				words := int(str[i+5] - '0')
+				res = uppercaseWords(res, words)
+			}
+			
 			// (low, 3)
-			// Lowercase first letter of previous word
+			// Lowercase first letter of 3 previous word
 			if cmd == "low" && skip == 8 {
-				words := int(a[i+6] - '0')
+				words := int(str[i+6] - '0')
 				res = lowercase(res, words)
 
 			}
 			// (hex)
 			// Hexadecimal to decimal
 			if cmd == "hex" && skip == 5 {
-
-				start, end := findPreviousWord(res) //needs end
-
 				hexWord := res[start : end+1]
 				decimal := HexToDecimal(hexWord)
 
@@ -94,9 +91,6 @@ func Process(a string) string {
 			// (bin)
 			// Decimal to binary
 			if cmd == "bin" && skip == 5 {
-
-				start, end := findPreviousWord(res)
-
 				binWord := res[start : end+1] // end+1 == 16 ->> len(a)-1 +1 = 15 position
 				decimal := BinaryToDecimal(binWord)
 
@@ -108,11 +102,10 @@ func Process(a string) string {
 			continue
 		}
 		//Changing a to an and handling punctuations and single quotation ''
-		start, end := findPreviousWord(res)
 		word := res[start : end+1]
 
-		if i < len(a) { // stop out of range
-			switch a[i] {
+		if i < len(str) { // stop out of range
+			switch str[i] {
 			case 'a', 'e', 'i', 'o', 'u',
 				'A', 'E', 'I', 'O', 'U':
 
@@ -130,29 +123,29 @@ func Process(a string) string {
 					res = res[:len(res)-1]
 				}
 
-				res += string(a[i])
+				res += string(str[i])
 
-				if i+1 < len(a) &&
-					a[i+1] != ' ' &&
-					a[i+1] != '.' &&
-					a[i+1] != ',' &&
-					a[i+1] != '!' &&
-					a[i+1] != '?' &&
-					a[i+1] != ':' &&
-					a[i+1] != ';' {
+				if i+1 < len(str) &&
+					str[i+1] != ' ' &&
+					str[i+1] != '.' &&
+					str[i+1] != ',' &&
+					str[i+1] != '!' &&
+					str[i+1] != '?' &&
+					str[i+1] != ':' &&
+					str[i+1] != ';' {
 
 					res += " "
 				}
 				continue
 
-			case '\'': // single quotation
+			case '\'': // single quotation handling
 				if !inQuote {
 					// Opening quote
 
 					res += "'"
 
 					// Skip spaces after the opening quote
-					for i+1 < len(a) && a[i+1] == ' ' {
+					for i+1 < len(str) && str[i+1] == ' ' {
 						i++
 					}
 
@@ -175,7 +168,7 @@ func Process(a string) string {
 
 		}
 
-		res += string(a[i])
+		res += string(str[i])
 	}
 
 	return res
@@ -258,83 +251,83 @@ func HexToDecimal(hex string) int {
 	return res
 
 }
-func command(a string, i int) (string, int) {
+func command(s string, i int) (string, int) {
 	// (cap)
-	if i+4 < len(a) && // i offset at 0 so --> 0 1 2 3 4 = (cap)
-		a[i] == '(' &&
-		a[i+1] == 'c' &&
-		a[i+2] == 'a' &&
-		a[i+3] == 'p' &&
-		a[i+4] == ')' {
+	if i+4 < len(s) && // i offset at 0 so --> 0 1 2 3 4 = (cap)
+		s[i] == '(' &&
+		s[i+1] == 'c' &&
+		s[i+2] == 'a' &&
+		s[i+3] == 'p' &&
+		s[i+4] == ')' {
 		return "cap", 5
 	}
 
 	// (cap, 6)
-	if i+7 < len(a) &&
-		a[i] == '(' &&
-		a[i+1] == 'c' &&
-		a[i+2] == 'a' &&
-		a[i+3] == 'p' &&
-		a[i+4] == ',' &&
-		a[i+5] == ' ' &&
-		a[i+6] >= '1' &&
-		a[i+6] <= '9' &&
-		a[i+7] == ')' {
+	if i+7 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'c' &&
+		s[i+2] == 'a' &&
+		s[i+3] == 'p' &&
+		s[i+4] == ',' &&
+		s[i+5] == ' ' &&
+		s[i+6] >= '1' &&
+		s[i+6] <= '9' &&
+		s[i+7] == ')' {
 		return "cap", 8
 	}
 
 	// (up)
-	if i+3 < len(a) &&
-		a[i] == '(' &&
-		a[i+1] == 'u' &&
-		a[i+2] == 'p' &&
-		a[i+3] == ')' {
+	if i+3 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'u' &&
+		s[i+2] == 'p' &&
+		s[i+3] == ')' {
 		return "up", 4
 	}
 
 	// (up, 2)
-	if i+7 < len(a) &&
-		a[i] == '(' &&
-		a[i+1] == 'u' &&
-		a[i+2] == 'p' &&
-		a[i+3] == ',' &&
-		a[i+4] == ' ' &&
-		a[i+5] >= '1' &&
-		a[i+5] <= '9' &&
-		a[i+6] == ')' {
+	if i+7 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'u' &&
+		s[i+2] == 'p' &&
+		s[i+3] == ',' &&
+		s[i+4] == ' ' &&
+		s[i+5] >= '1' &&
+		s[i+5] <= '9' &&
+		s[i+6] == ')' {
 		return "up", 7
 	}
 	// (low, 3)
-	if i+7 < len(a) &&
-		a[i] == '(' &&
-		a[i+1] == 'l' &&
-		a[i+2] == 'o' &&
-		a[i+3] == 'w' &&
-		a[i+4] == ',' &&
-		a[i+5] == ' ' &&
-		a[i+6] >= '1' &&
-		a[i+6] <= '9' &&
-		a[i+7] == ')' {
+	if i+7 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'l' &&
+		s[i+2] == 'o' &&
+		s[i+3] == 'w' &&
+		s[i+4] == ',' &&
+		s[i+5] == ' ' &&
+		s[i+6] >= '1' &&
+		s[i+6] <= '9' &&
+		s[i+7] == ')' {
 		return "low", 8
 	}
 
 	// (hex)
-	if i+4 < len(a) &&
-		a[i] == '(' &&
-		a[i+1] == 'h' &&
-		a[i+2] == 'e' &&
-		a[i+3] == 'x' &&
-		a[i+4] == ')' {
+	if i+4 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'h' &&
+		s[i+2] == 'e' &&
+		s[i+3] == 'x' &&
+		s[i+4] == ')' {
 		return "hex", 5
 	}
 
 	// (bin)
-	if i+4 < len(a) &&
-		a[i] == '(' &&
-		a[i+1] == 'b' &&
-		a[i+2] == 'i' &&
-		a[i+3] == 'n' &&
-		a[i+4] == ')' {
+	if i+4 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'b' &&
+		s[i+2] == 'i' &&
+		s[i+3] == 'n' &&
+		s[i+4] == ')' {
 		return "bin", 5
 	}
 
