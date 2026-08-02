@@ -5,6 +5,7 @@ import (
 	"os"
 	"strconv"
 )
+
 func main() {
 	if len(os.Args) != 3 {
 		fmt.Println("Usage: go run . input.txt output.txt")
@@ -31,9 +32,9 @@ func Process(str string) string {
 	for i := 0; i < len(str); i++ {
 
 		start, end := findPreviousWord(res) // used in all command checks
-		cmd, skip := command(str, i) // skip inter i
+		cmd, skip := command(str, i)        // skip inter i
 
-		if skip > 0 {// stop panic
+		if skip > 0 { // stop panic
 
 			// (cap, 6)
 			// Capitalize first letter of 6 previous word
@@ -44,7 +45,7 @@ func Process(str string) string {
 			}
 			// (cap)
 			// Capitalize first letter of previous word
-			 if cmd == "cap" && skip == 5 {
+			if cmd == "cap" && skip == 5 {
 				// Remove spaces before the word
 				for len(res) > 0 && res[len(res)-1] == ' ' {
 					res = res[:len(res)-1]
@@ -54,6 +55,7 @@ func Process(str string) string {
 					res[start] <= 'z' {
 
 					res = res[:start] + string(res[start]-32) + res[start+1:]
+
 				}
 			}
 			// (up)
@@ -61,7 +63,7 @@ func Process(str string) string {
 			if cmd == "up" && skip == 4 {
 				for j := start; j < len(res) && res[j] != ' '; j++ {
 					if res[j] >= 'a' && res[j] <= 'z' {
-							res = res[:j] + string(res[j]-32) + res[j+1:]
+						res = res[:j] + string(res[j]-32) + res[j+1:]
 					}
 				}
 			}
@@ -71,7 +73,7 @@ func Process(str string) string {
 				words := int(str[i+5] - '0')
 				res = uppercaseWords(res, words)
 			}
-			
+
 			// (low, 3)
 			// Lowercase first letter of 3 previous word
 			if cmd == "low" && skip == 8 {
@@ -112,7 +114,7 @@ func Process(str string) string {
 				switch word {
 				case "a":
 					res = res[:start] + "an" + res[end+1:]
-				
+
 				case "A":
 					res = res[:start] + "An" + res[end+1:]
 				}
