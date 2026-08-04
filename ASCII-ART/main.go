@@ -13,7 +13,7 @@ func main() {
 	}
 
 	// Read banner file
-	data, err := os.ReadFile("thinkertoy.txt")
+	data, err := os.ReadFile("standard.txt")
 	if err != nil {
 		fmt.Println(err)
 		return
