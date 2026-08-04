@@ -20,7 +20,7 @@ func main() {
 	}
 
 	font := strings.Split(string(data), "\n")
-
+	
 	input := os.Args[1]
 
 	var rows [8]string
@@ -46,16 +46,19 @@ func main() {
 		}
 
 		start := (int(c)-32)*9 + 1
+		
 
 		for line := 0; line < 8; line++ {
 			rows[line] += font[start+line]
 		}
+		
 	}
 
 	// Print remaining rows
 	if rows[0] != "" {
 		printRows(rows)
 	}
+	//fmt.Println()
 }
 
 func printRows(rows [8]string) {

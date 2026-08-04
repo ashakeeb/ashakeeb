@@ -6,9 +6,9 @@
       "type": "go",
       "request": "launch",
       "mode": "auto",
-      "program": "${workspaceFolder}/main.go",
+      "program": "${workspaceFolder}/ascii-art/main.go",
       //"program": "${fileDirname}",
-      "args": ["foo", "boo"],
+      "args": ["!"],
       //"args": ["${input:programArgs}"],
       "buildFlags": "-buildvcs=false"
     }
