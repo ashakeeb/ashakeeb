@@ -29,12 +29,15 @@ func main() {
 
 		// Handle escaped \n
 		if input[i] == '\\' && i+1 < len(input) && input[i+1] == 'n' {
-			printRows(rows)
-			rows = [8]string{}
-			i++ // skip 'n'
-			continue
-		}
-
+				if rows[0] != "" {
+					printRows(rows)
+					rows = [8]string{}
+				} else {
+					fmt.Println()
+				}
+				i++
+				continue
+			}
 		// ASCII character index
 		c := input[i]
 

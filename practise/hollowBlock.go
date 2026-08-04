@@ -5,7 +5,7 @@ import (
 	"os"
 )
 
-func asciiArt() {
+func main() {
 	if len(os.Args) != 2 {
 		return
 	}
@@ -40,4 +40,5 @@ func asciiArt() {
 			fmt.Print(string(data[i]))
 		}
 	}
+	fmt.Println()
 }
