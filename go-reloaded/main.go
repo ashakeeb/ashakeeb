@@ -27,7 +27,6 @@ func main() {
 }
 func Process(str string) string {
 	res := ""
-	inQuote := false
 
 	for i := 0; i < len(str); i++ {
 
@@ -141,6 +140,8 @@ func Process(str string) string {
 				continue
 
 			case '\'': // single quotation handling
+
+				inQuote := false
 				if !inQuote {
 					// Opening quote
 
