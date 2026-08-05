@@ -6,7 +6,7 @@
       "type": "go",
       "request": "launch",
       "mode": "auto",
-      "program": "${workspaceFolder}/ascii-art/main.go",
+      "program": "${workspaceFolder}/groupie-tracker/main.go",
       //"program": "${fileDirname}",
       "args": ["!"],
       //"args": ["${input:programArgs}"],
