@@ -28,7 +28,8 @@ func main() {
 	for i := 0; i < len(input); i++ {
 
 		// Handle escaped \n
-		if input[i] == '\\' && i+1 < len(input) && input[i+1] == 'n' {
+		//Inspect the "next" element in a slice or string.
+		if input[i] == '\\' && i+1 < len(input) && input[i+1] == 'n' { //i+1 <len(input) stops panic
 				if rows[0] != "" {
 					printRows(rows)
 					rows = [8]string{}
