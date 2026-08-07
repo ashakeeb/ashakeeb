@@ -289,7 +289,7 @@ func command(s string, i int) (string, int) {
 	}
 
 	// (up, 2)
-	if i+7 < len(s) &&
+	if i+6 < len(s) &&
 		s[i] == '(' &&
 		s[i+1] == 'u' &&
 		s[i+2] == 'p' &&

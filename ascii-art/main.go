@@ -36,8 +36,8 @@ func main() {
 				} else {
 					fmt.Println()
 				}
-				i++
-				continue
+				i++ //skip the 'n'
+				continue //skips the rest of the loop body
 			}
 		// ASCII character index
 		c := input[i]
@@ -46,11 +46,11 @@ func main() {
 			continue //if c[i] == \t skip it and go for next char (c[i])
 		}
 
-		start := (int(c)-32)*9 + 1
+		start := (int(c)-32)*9 + 1// 'A'--> (65-32)*9 +1 = 298 --> line (298) in standard.txt
 		
 
 		for line := 0; line < 8; line++ {
-			rows[line] += font[start+line]
+			rows[line] += font[start+line] //append rows = 298 + 299 +300....... for Ascii-Art
 		}
 		
 	}
@@ -59,7 +59,7 @@ func main() {
 	if rows[0] != "" {
 		printRows(rows)
 	}
-	//fmt.Println()
+	
 }
 
 func printRows(rows [8]string) {
