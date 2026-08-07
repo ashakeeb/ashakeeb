@@ -30,7 +30,7 @@ func Process(str string) string {
 
 	for i := 0; i < len(str); i++ {
 
-		start, end := findPreviousWord(res) // used in all command checks
+		start, end := FindPreviousWord(res) // used in all command checks
 		cmd, skip := command(str, i)        // skip inter i
 
 		if skip > 0 { // stop panic
@@ -337,7 +337,7 @@ func command(s string, i int) (string, int) {
 
 	return "", 0
 }
-func findPreviousWord(str string) (int, int) {
+func FindPreviousWord(str string) (int, int) {
 	end := len(str) - 1
 
 	// skip spaces before command (do not delete them)
