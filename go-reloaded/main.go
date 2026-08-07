@@ -177,26 +177,26 @@ func Process(str string) string {
 	return res
 }
 
-func capitalized(res string, count int) string {
-	end := len(res) - 1
+func capitalized(s string, count int) string {
+	end := len(s) - 1
 
 	for count > 0 && end >= 0 {
 
 		// skip spaces
-		for end >= 0 && res[end] == ' ' {
+		for end >= 0 && s[end] == ' ' {
 			end--
 		}
 
 		// find start of word
 		start := end
-		for start >= 0 && res[start] != ' ' {
+		for start >= 0 && s[start] != ' ' {
 			start--
 		}
 		start++
 
 		// capitalize first letter
-		if res[start] >= 'a' && res[start] <= 'z' {
-			res = res[:start] + string(res[start]-32) + res[start+1:]
+		if s[start] >= 'a' && s[start] <= 'z' {
+			s = s[:start] + string(s[start]-32) + s[start+1:]
 		}
 
 		// move before this word
@@ -205,29 +205,30 @@ func capitalized(res string, count int) string {
 		count--
 	}
 
-	return res
+	return s
 }
-func lowercase(res string, count int) string {
-	end := len(res) - 1
+
+func lowercase(str string, count int) string {
+	end := len(str) - 1
 
 	for count > 0 && end >= 0 {
 
 		// skip spaces
-		for end >= 0 && res[end] == ' ' {
+		for end >= 0 && str[end] == ' ' {
 			end--
 		}
 
 		// find start of word
 		start := end
-		for start >= 0 && res[start] != ' ' {
+		for start >= 0 && str[start] != ' ' {
 			start--
 		}
 		start++
 
 		// lowercase whole word
 		for j := start; j <= end; j++ {
-			if res[j] >= 'A' && res[j] <= 'Z' {
-				res = res[:j] + string(res[j]+32) + res[j+1:]
+			if str[j] >= 'A' && str[j] <= 'Z' {
+				str = str[:j] + string(str[j]+32) + str[j+1:]
 			}
 		}
 
@@ -237,7 +238,7 @@ func lowercase(res string, count int) string {
 		count--
 	}
 
-	return res
+	return str
 }
 func HexToDecimal(hex string) int {
 	res := 0
@@ -336,17 +337,17 @@ func command(s string, i int) (string, int) {
 
 	return "", 0
 }
-func findPreviousWord(res string) (int, int) {
-	end := len(res) - 1
+func findPreviousWord(str string) (int, int) {
+	end := len(str) - 1
 
 	// skip spaces before command (do not delete them)
-	for end >= 0 && res[end] == ' ' {
+	for end >= 0 && str[end] == ' ' {
 		end--
 	}
 
 	// find start of previous word
 	start := end
-	for start >= 0 && res[start] != ' ' {
+	for start >= 0 && str[start] != ' ' {
 		start--
 	}
 	start++

@@ -36,15 +36,17 @@ func Process(str string) string{
 }
 
 //Helper functions
-func FindPreviousWord(res string) (int, int){
-	end := len(res) -1
+func FindPreviousWord(str string) (int, int){
+	end := len(str) -1
 
-	for end >=0 && res[end] == ' ' {
+	for end >=0 && str[end] == ' ' {
+		end-- //move backward to find the last char
 	}
 	start := end 
-	for start >= 0 && res[start] != ' ' {
+	for start >= 0 && str[start] != ' ' {
+		start--//move backward to find the space before the word
 	}
-	start++
+	start++// move from that space to the first char
 	return start ,end 
 }
 func command(s string, i int) ( string, int){
