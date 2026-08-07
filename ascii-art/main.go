@@ -43,7 +43,7 @@ func main() {
 		c := input[i]
 
 		if c < ' ' || c > '~' {
-			continue
+			continue //if c[i] == \t skip it and go for next char (c[i])
 		}
 
 		start := (int(c)-32)*9 + 1

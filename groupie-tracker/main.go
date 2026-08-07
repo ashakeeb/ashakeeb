@@ -34,7 +34,7 @@ func loadArtists() error {// API
     return fmt.Errorf("API returned status %d", resp.StatusCode)
 }
 
-    err = json.NewDecoder(resp.Body).Decode(&artists)
+    err = json.NewDecoder(resp.Body).Decode(&artists) // insert artists detail in []Artist struct
     if err != nil {
         return err
     }
@@ -53,7 +53,7 @@ func artistsAPI(w http.ResponseWriter, r *http.Request) {
 	)
 	
 
-	if err := json.NewEncoder(w).Encode(artists); err != nil {
+	if err := json.NewEncoder(w).Encode(artists); err != nil {// handle error
     http.Error(w, "Failed to encode JSON", http.StatusInternalServerError)
     return
 }
@@ -75,7 +75,7 @@ func home(w http.ResponseWriter, r *http.Request) {
         artists,
     )
 
-    if err != nil {
+    if err != nil { // 500 error
         http.Error(w, "Template error", http.StatusInternalServerError)
         return
     }
