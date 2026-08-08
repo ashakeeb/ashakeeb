@@ -241,18 +241,18 @@ func lowercase(str string, count int) string {
 	return str
 }
 func HexToDecimal(hex string) int {
-	res := 0
+	num := 0
 	for _, ch := range hex {
-		res *= 16
+		num *= 16
 		if ch >= '0' && ch <= '9' {
-			res += int(ch - '0')
+			num += int(ch - '0')
 		} else if ch >= 'A' && ch <= 'F' {
-			res += int(ch-'A') + 10
+			num += int(ch-'A') + 10
 		} else if ch >= 'a' && ch <= 'f' {
-			res += int(ch-'a') + 10
+			num += int(ch-'a') + 10
 		}
 	}
-	return res
+	return num
 
 }
 func command(s string, i int) (string, int) {

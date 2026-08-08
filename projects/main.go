@@ -59,6 +59,15 @@ func Process(str string) string{
 			res= uppercaseWords(res, words)
 
 		}
+		if cmd == "low" && skip == 8 {
+			words := int(i+6) - '0'
+			res = lowercase(res, words)
+		}
+		if cmd == "hex" && skip == 5 {
+			hexWord := res[start:end+1]
+			decimanl := HexToDeci(hexWord)
+			res = res[:start] + strconv.Itoa(decimanl)
+		}
 
  }
  return res
@@ -182,6 +191,7 @@ func capitalized(s string, count int) string{
 	return s
 }
 func uppercaseWords(s string, count int) string{
+
 	end := len(s)-1
 
 	for count > 0 && end >=0 {
@@ -204,4 +214,29 @@ func uppercaseWords(s string, count int) string{
 	}
 	return s
 
+}
+func lowercase(s string, count int) string{
+	end:= len(s)-1
+
+	for count > 0 && end >= 0 {
+		for end >=0 && s[end] == ' '{
+			end--
+		}
+		start := end
+		for start >= 0 && s[start] != ' '{
+			start--
+		}
+		start++
+		for j := start; j < end; j++{
+			if s[j] >= 'A' && s[j] <= 'Z' {
+				s = s[:start] + string(s[j] +32)+ s[start+1:]
+			}
+		}
+		end = start -1
+		count--
+	}
+	return s
+}
+func HexToDeci(s string) int{
+	
 }
