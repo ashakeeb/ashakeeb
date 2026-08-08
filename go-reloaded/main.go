@@ -185,15 +185,15 @@ func capitalized(s string, count int) string {
 
 		// skip spaces
 		for end >= 0 && s[end] == ' ' {
-			end--
+			end-- //move backward to find the last char
 		}
 
 		// find start of word
 		start := end
 		for start >= 0 && s[start] != ' ' {
-			start--
+			start-- //move backward to find the space before the word
 		}
-		start++
+		start++ // move from that space to the first char
 
 		// capitalize first letter
 		if s[start] >= 'a' && s[start] <= 'z' {

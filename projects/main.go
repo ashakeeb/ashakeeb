@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
-	//"strconv"
+	"strconv"
 )
 
 func main() {
@@ -31,7 +31,7 @@ func Process(str string) string {
 	res := ""
 
 	for i := 0; i < len(str); i++ {
-		start, _ := FindPreviousWord(res)
+		start, end := FindPreviousWord(res)
 		cmd, skip := command(str, i)
 
 		if skip > 0 {
@@ -39,7 +39,7 @@ func Process(str string) string {
 				words := int(str[i+6] - '0')
 				res = capitalized(res, words)
 			}
-		
+
 			if cmd == "cap" && skip == 5 {
 				for len(res) > 0 && res[len(res)-1] == ' ' {
 					res = res[:len(res)-1]
@@ -62,24 +62,24 @@ func Process(str string) string {
 				res = uppercaseWords(res, words)
 
 			}
-			// if cmd == "low" && skip == 8 {
-			// 	words := int(str[i+6] - '0')
-			// 	res = lowercase(res, words)
-			// }
-			// if cmd == "hex" && skip == 5 {
-			// 	hexWord := res[start :end+1]
-			// 	decimanl := HexToDeci(hexWord)
-			// 	res = res[:start] + strconv.Itoa(decimanl)
-			// }
-			// if cmd == "bin" && skip == 5 {
-			// 	binWord:= res[start :end-1]
-			// 	decimal := BintoDec(binWord)
-			// 	res = res [:start]+ strconv.Itoa(decimal)
-			// }
-			i += skip-1
+			if cmd == "low" && skip == 8 {
+				words := int(str[i+6] - '0')
+				res = lowercase(res, words)
+			}
+			if cmd == "hex" && skip == 5 {
+				hexWord := res[start : end+1]
+				decimanl := HexToDeci(hexWord)
+				res = res[:start] + strconv.Itoa(decimanl)
+			}
+			if cmd == "bin" && skip == 5 {
+				binWord := res[start : end+1]
+				decimal := BintoDec(binWord)
+				res = res[:start] + strconv.Itoa(decimal)
+			}
+			i += skip - 1
 			continue
 		}
-		res+= string(str[i])
+		res += string(str[i])
 	}
 	return res
 }
@@ -89,13 +89,13 @@ func FindPreviousWord(str string) (int, int) {
 	end := len(str) - 1
 
 	for end >= 0 && str[end] == ' ' {
-		end-- //move backward to find the last char
+		end-- 
 	}
 	start := end
 	for start >= 0 && str[start] != ' ' {
-		start-- //move backward to find the space before the word
+		start-- 
 	}
-	start++ // move from that space to the first char
+	start++ 
 	return start, end
 }
 func command(s string, i int) (string, int) {
@@ -225,8 +225,8 @@ func uppercaseWords(s string, count int) string {
 			start--
 		}
 		start++
-		for i := 0; i <= end; i++ {
-			if s[i] >= 'a' && s[i] >= 'z' {
+		for i := start; i <= end; i++ {
+			if s[i] >= 'a' && s[i] <= 'z' {
 				s = s[:i] + string(s[i]-32) + s[i+1:]
 			}
 		}
@@ -248,9 +248,9 @@ func lowercase(s string, count int) string {
 			start--
 		}
 		start++
-		for j := start; j < end; j++ {
+		for j := start; j <= end; j++ {
 			if s[j] >= 'A' && s[j] <= 'Z' {
-				s = s[:start] + string(s[j]+32) + s[start+1:]
+				s = s[:j] + string(s[j]+32) + s[j+1:]
 			}
 		}
 		end = start - 1
@@ -265,13 +265,13 @@ func HexToDeci(hex string) int {
 
 		num = num * 16
 
-		if num >= '0' && num <= '9' {
+		if ch >= '0' && ch <= '9' {
 			num += int(ch) - '0'
-		}
-		if num >= 'A' && num <= 'F' {
+
+		} else if ch >= 'A' && ch <= 'F' {
 			num += int(ch-'A') + 10
-		}
-		if num >= 'a' && num <= 'f' {
+
+		} else if ch >= 'a' && ch <= 'f' {
 			num += int(ch-'a') + 10
 		}
 	}
@@ -280,12 +280,15 @@ func HexToDeci(hex string) int {
 
 }
 func BintoDec(bin string) int {
-	num:= 0
-	for _, ch:= range bin {
-		num = num *2
-		if ch == 1 {
+	num := 0
+
+	for _, ch := range bin {
+		num *= 2
+
+		if ch == '1' {
 			num++
 		}
 	}
+
 	return num
 }
