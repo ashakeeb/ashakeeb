@@ -65,9 +65,14 @@ func Process(str string) string {
 			res = lowercase(res, words)
 		}
 		if cmd == "hex" && skip == 5 {
-			hexWord := res[start : end+1]
+			hexWord := res[start :end+1]
 			decimanl := HexToDeci(hexWord)
 			res = res[:start] + strconv.Itoa(decimanl)
+		}
+		if cmd == "bin" && skip == 5 {
+			binWord:= res[start :end-1]
+			decimal := BintoDec(binWord)
+			res = res [:start]+ strconv.Itoa(decimal)
 		}
 
 	}
@@ -248,14 +253,18 @@ func HexToDeci(hex string) int {
 		if num >= '0' && num <= '9' {
 			num += int(ch) - '0'
 		}
-		if num >= 'A' && num <= 'Z' {
+		if num >= 'A' && num <= 'F' {
 			num += int(ch-'A') + 10
 		}
-		if num >= 'a' && num <= 'z' {
+		if num >= 'a' && num <= 'f' {
 			num += int(ch-'a') + 10
 		}
 	}
 
 	return num
 
+}
+func BintoDec(bin string) int {
+	num:= 0
+	for 
 }

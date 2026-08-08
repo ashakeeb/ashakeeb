@@ -355,17 +355,17 @@ func FindPreviousWord(str string) (int, int) {
 	return start, end
 }
 func BinaryToDecimal(bin string) int {
-	res := 0
+	num := 0
 
 	for _, ch := range bin {
-		res *= 2
+		num *= 2
 
 		if ch == '1' {
-			res++
+			num++
 		}
 	}
 
-	return res
+	return num
 }
 func uppercaseWords(str string, count int) string {
 	end := len(str) - 1
