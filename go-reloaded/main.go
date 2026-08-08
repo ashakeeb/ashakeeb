@@ -23,6 +23,7 @@ func main() {
 	err = os.WriteFile(os.Args[2], []byte(output+"\n"), 0o644)
 	if err != nil {
 		fmt.Println("Error writing file:", err)
+		return
 	}
 }
 func Process(str string) string {

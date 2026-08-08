@@ -8,21 +8,23 @@ import (
 
 func main() {
 	if len(os.Args) != 3 {
-		fmt.Println("usage: go run . input.txt output.txt")
+		fmt.Println("Usage: go run . input.txt output.txt")
 		return
 	}
+
 	file, err := os.ReadFile(os.Args[1])
 	if err != nil {
 		fmt.Println("Error reading file:", err)
 		return
 	}
+
 	output := Process(string(file))
 
 	err = os.WriteFile(os.Args[2], []byte(output+"\n"), 0o644)
 	if err != nil {
 		fmt.Println("Error writing file:", err)
+		return
 	}
-
 }
 
 func Process(str string) string {
@@ -83,7 +85,7 @@ func Process(str string) string {
 }
 
 // Helper functions
-//func FindPreviousWord(str string) (int, int) {
+func FindPreviousWord(str string) (int, int) {
 	end := len(str) - 1
 
 	for end >= 0 && str[end] == ' ' {
@@ -95,90 +97,90 @@ func Process(str string) string {
 	}
 	start++ // move from that space to the first char
 	return start, end
-//}
-// func command(s string, i int) (string, int) {
-// 	//(cap)
-// 	if i+4 < len(s) &&
-// 		s[i] == '(' &&
-// 		s[i+1] == 'c' &&
-// 		s[i+2] == 'a' &&
-// 		s[i+3] == 'p' &&
-// 		s[i+4] == ')' {
-// 		return "cap", 5
+}
+func command(s string, i int) (string, int) {
+	//(cap)
+	if i+4 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'c' &&
+		s[i+2] == 'a' &&
+		s[i+3] == 'p' &&
+		s[i+4] == ')' {
+		return "cap", 5
 
-// 	}
-// 	// (cap, 6)
-// 	if i+7 < len(s) &&
-// 		s[i] == '(' &&
-// 		s[i+1] == 'c' &&
-// 		s[i+2] == 'a' &&
-// 		s[i+3] == 'p' &&
-// 		s[i+4] == ',' &&
-// 		s[i+5] == ' ' &&
-// 		s[i+6] >= '1' &&
-// 		s[i+6] <= '9' &&
-// 		s[i+7] == ')' {
-// 		return "cap", 8
-// 	}
+	}
+	// (cap, 6)
+	if i+7 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'c' &&
+		s[i+2] == 'a' &&
+		s[i+3] == 'p' &&
+		s[i+4] == ',' &&
+		s[i+5] == ' ' &&
+		s[i+6] >= '1' &&
+		s[i+6] <= '9' &&
+		s[i+7] == ')' {
+		return "cap", 8
+	}
 
-// 	// (up)
-// 	if i+3 < len(s) &&
-// 		s[i] == '(' &&
-// 		s[i+1] == 'u' &&
-// 		s[i+2] == 'p' &&
-// 		s[i+3] == ')' {
-// 		return "up", 4
-// 	}
+	// (up)
+	if i+3 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'u' &&
+		s[i+2] == 'p' &&
+		s[i+3] == ')' {
+		return "up", 4
+	}
 
-// 	// (up, 2)
-// 	if i+6 < len(s) &&
-// 		s[i] == '(' &&
-// 		s[i+1] == 'u' &&
-// 		s[i+2] == 'p' &&
-// 		s[i+3] == ',' &&
-// 		s[i+4] == ' ' &&
-// 		s[i+5] >= '1' &&
-// 		s[i+5] <= '9' &&
-// 		s[i+6] == ')' {
-// 		return "up", 7
-// 	}
+	// (up, 2)
+	if i+6 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'u' &&
+		s[i+2] == 'p' &&
+		s[i+3] == ',' &&
+		s[i+4] == ' ' &&
+		s[i+5] >= '1' &&
+		s[i+5] <= '9' &&
+		s[i+6] == ')' {
+		return "up", 7
+	}
 
-// 	// (low, 3)
-// 	if i+7 < len(s) &&
-// 		s[i] == '(' &&
-// 		s[i+1] == 'l' &&
-// 		s[i+2] == 'o' &&
-// 		s[i+3] == 'w' &&
-// 		s[i+4] == ',' &&
-// 		s[i+5] == ' ' &&
-// 		s[i+6] >= '1' &&
-// 		s[i+6] <= '9' &&
-// 		s[i+7] == ')' {
-// 		return "low", 8
-// 	}
-// 	// (hex)
-// 	if i+4 < len(s) &&
-// 		s[i] == '(' &&
-// 		s[i+1] == 'h' &&
-// 		s[i+2] == 'e' &&
-// 		s[i+3] == 'x' &&
-// 		s[i+4] == ')' {
-// 		return "hex", 5
-// 	}
+	// (low, 3)
+	if i+7 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'l' &&
+		s[i+2] == 'o' &&
+		s[i+3] == 'w' &&
+		s[i+4] == ',' &&
+		s[i+5] == ' ' &&
+		s[i+6] >= '1' &&
+		s[i+6] <= '9' &&
+		s[i+7] == ')' {
+		return "low", 8
+	}
+	// (hex)
+	if i+4 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'h' &&
+		s[i+2] == 'e' &&
+		s[i+3] == 'x' &&
+		s[i+4] == ')' {
+		return "hex", 5
+	}
 
-// 	// (bin)
-// 	if i+4 < len(s) &&
-// 		s[i] == '(' &&
-// 		s[i+1] == 'b' &&
-// 		s[i+2] == 'i' &&
-// 		s[i+3] == 'n' &&
-// 		s[i+4] == ')' {
-// 		return "bin", 5
-// 	}
+	// (bin)
+	if i+4 < len(s) &&
+		s[i] == '(' &&
+		s[i+1] == 'b' &&
+		s[i+2] == 'i' &&
+		s[i+3] == 'n' &&
+		s[i+4] == ')' {
+		return "bin", 5
+	}
 
-// 	return "", 0
+	return "", 0
 
-// }
+}
 func capitalized(s string, count int) string {
 	end := len(s) - 1
 
