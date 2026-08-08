@@ -50,7 +50,7 @@ func Process(str string) string {
 			}
 			if cmd == "up" && skip == 4 {
 				for j := start; j < len(res) && res[j] != ' '; j++ {
-					if res[j] == 'a' && res[j] == 'z' {
+					if res[j] >= 'a' && res[j] <= 'z' {
 						res = res[:j] + string(res[j]-32) + res[j+1:]
 					}
 				}
