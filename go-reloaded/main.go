@@ -367,27 +367,27 @@ func BinaryToDecimal(bin string) int {
 
 	return res
 }
-func uppercaseWords(res string, count int) string {
-	end := len(res) - 1
+func uppercaseWords(str string, count int) string {
+	end := len(str) - 1
 
 	for count > 0 && end >= 0 {
 
 		// Skip spaces at the end
-		for end >= 0 && res[end] == ' ' {
+		for end >= 0 && str[end] == ' ' {
 			end--
 		}
 
 		// Find start of word
 		start := end
-		for start >= 0 && res[start] != ' ' {
+		for start >= 0 && str[start] != ' ' {
 			start--
 		}
 		start++
 
 		// Uppercase the whole word
 		for i := start; i <= end; i++ {
-			if res[i] >= 'a' && res[i] <= 'z' {
-				res = res[:i] + string(res[i]-32) + res[i+1:]
+			if str[i] >= 'a' && str[i] <= 'z' {
+				str = str[:i] + string(str[i]-32) + str[i+1:]
 			}
 		}
 
@@ -397,5 +397,5 @@ func uppercaseWords(res string, count int) string {
 		count--
 	}
 
-	return res
+	return str
 }
