@@ -37,44 +37,45 @@ func Process(str string) string {
 				words := int(i + 6 - '0')
 				res = capitalized(res, words)
 			}
-		}
-		if cmd == "cap" && skip == 5 {
-			for len(res) > 0 && res[len(res)-1] == ' ' {
-				res = res[:len(res)-1]
-				if start < len(res) &&
-					res[start] >= 'a' &&
-					res[start] <= 'z' {
-					res = res[:start] + string(res[start]-32) + res[start+1:]
+		
+			if cmd == "cap" && skip == 5 {
+				for len(res) > 0 && res[len(res)-1] == ' ' {
+					res = res[:len(res)-1]
+					if start < len(res) &&
+						res[start] >= 'a' &&
+						res[start] <= 'z' {
+						res = res[:start] + string(res[start]-32) + res[start+1:]
+					}
 				}
 			}
-		}
-		if cmd == "up" && skip == 4 {
-			for j := start; j < len(res) && res[j] != ' '; j++ {
-				if res[j] == 'a' && res[j] == 'z' {
-					res = res[:j] + string(res[j]-32) + res[j+1:]
+			if cmd == "up" && skip == 4 {
+				for j := start; j < len(res) && res[j] != ' '; j++ {
+					if res[j] == 'a' && res[j] == 'z' {
+						res = res[:j] + string(res[j]-32) + res[j+1:]
+					}
 				}
 			}
-		}
-		if cmd == "up" && skip == 7 {
-			words := int(i+5) - '0'
-			res = uppercaseWords(res, words)
+			if cmd == "up" && skip == 7 {
+				words := int(i+5) - '0'
+				res = uppercaseWords(res, words)
 
+			}
+			if cmd == "low" && skip == 8 {
+				words := int(i+6) - '0'
+				res = lowercase(res, words)
+			}
+			if cmd == "hex" && skip == 5 {
+				hexWord := res[start :end+1]
+				decimanl := HexToDeci(hexWord)
+				res = res[:start] + strconv.Itoa(decimanl)
+			}
+			if cmd == "bin" && skip == 5 {
+				binWord:= res[start :end-1]
+				decimal := BintoDec(binWord)
+				res = res [:start]+ strconv.Itoa(decimal)
+			}
+			i = skip-1
 		}
-		if cmd == "low" && skip == 8 {
-			words := int(i+6) - '0'
-			res = lowercase(res, words)
-		}
-		if cmd == "hex" && skip == 5 {
-			hexWord := res[start :end+1]
-			decimanl := HexToDeci(hexWord)
-			res = res[:start] + strconv.Itoa(decimanl)
-		}
-		if cmd == "bin" && skip == 5 {
-			binWord:= res[start :end-1]
-			decimal := BintoDec(binWord)
-			res = res [:start]+ strconv.Itoa(decimal)
-		}
-
 	}
 	return res
 }
@@ -266,5 +267,11 @@ func HexToDeci(hex string) int {
 }
 func BintoDec(bin string) int {
 	num:= 0
-	for 
+	for _, ch:= range bin {
+		num = num *2
+		if ch == 1 {
+			num++
+		}
+	}
+	return num
 }
