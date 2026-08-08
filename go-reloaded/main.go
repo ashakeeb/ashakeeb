@@ -258,7 +258,7 @@ func HexToDecimal(hex string) int {
 func command(s string, i int) (string, int) {
 	// (cap)
 	if i+4 < len(s) && // i offset at 0 so --> 0 1 2 3 4 = (cap)
-		s[i] == '(' &&
+		s[i] == '(' && // i == skip
 		s[i+1] == 'c' &&
 		s[i+2] == 'a' &&
 		s[i+3] == 'p' &&
