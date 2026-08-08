@@ -68,7 +68,7 @@ func Process(str string) string {
 				}
 			}
 			// (up, 2)
-			// capitalize 2 whole word
+			// capitalize 2 whole word from audit
 			if cmd == "up" && skip == 7 {
 				words := int(str[i+5] - '0')
 				res = uppercaseWords(res, words)

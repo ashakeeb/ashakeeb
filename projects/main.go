@@ -30,8 +30,8 @@ func main() {
 func Process(str string) string {
 	res := ""
 
-	for i := 0; i < len(res); i++ {
-		//start, end := FindPreviousWord(res)
+	for i := 0; i < len(str); i++ {
+		start, _ := FindPreviousWord(res)
 		cmd, skip := command(str, i)
 
 		if skip > 0 {
@@ -40,30 +40,30 @@ func Process(str string) string {
 				res = capitalized(res, words)
 			}
 		
-			// if cmd == "cap" && skip == 5 {
-			// 	for len(res) > 0 && res[len(res)-1] == ' ' {
-			// 		res = res[:len(res)-1]
-			// 		if start < len(res) &&
-			// 			res[start] >= 'a' &&
-			// 			res[start] <= 'z' {
-			// 			res = res[:start] + string(res[start]-32) + res[start+1:]
-			// 		}
-			// 	}
-			// }
-			// if cmd == "up" && skip == 4 {
-			// 	for j := start; j < len(res) && res[j] != ' '; j++ {
-			// 		if res[j] >= 'a' && res[j] <= 'z' {
-			// 			res = res[:j] + string(res[j]-32) + res[j+1:]
-			// 		}
-			// 	}
-			// }
-			// if cmd == "up" && skip == 7 {
-			// 	words := int(i+5) - '0'
-			// 	res = uppercaseWords(res, words)
+			if cmd == "cap" && skip == 5 {
+				for len(res) > 0 && res[len(res)-1] == ' ' {
+					res = res[:len(res)-1]
+					if start < len(res) &&
+						res[start] >= 'a' &&
+						res[start] <= 'z' {
+						res = res[:start] + string(res[start]-32) + res[start+1:]
+					}
+				}
+			}
+			if cmd == "up" && skip == 4 {
+				for j := start; j < len(res) && res[j] != ' '; j++ {
+					if res[j] >= 'a' && res[j] <= 'z' {
+						res = res[:j] + string(res[j]-32) + res[j+1:]
+					}
+				}
+			}
+			if cmd == "up" && skip == 7 {
+				words := int(str[i+5] - '0')
+				res = uppercaseWords(res, words)
 
-			// }
+			}
 			// if cmd == "low" && skip == 8 {
-			// 	words := int(i+6) - '0'
+			// 	words := int(str[i+6] - '0')
 			// 	res = lowercase(res, words)
 			// }
 			// if cmd == "hex" && skip == 5 {
@@ -185,97 +185,107 @@ func capitalized(s string, count int) string {
 	end := len(s) - 1
 
 	for count > 0 && end >= 0 {
+
+		// skip spaces
+		for end >= 0 && s[end] == ' ' {
+			end--
+		}
+
+		// find start of word
+		start := end
+		for start >= 0 && s[start] != ' ' {
+			start--
+		}
+		start++
+
+		// capitalize first letter
+		if s[start] >= 'a' && s[start] <= 'z' {
+			s = s[:start] + string(s[start]-32) + s[start+1:]
+		}
+
+		// move before this word
+		end = start - 1
+
+		count--
+	}
+
+	return s
+}
+func uppercaseWords(s string, count int) string {
+
+	end := len(s) - 1
+
+	for count > 0 && end >= 0 {
+
 		for end >= 0 && s[end] == ' ' {
 			end--
 		}
 		start := end
-		for start >= 0 && start != ' ' {
+		for start >= 0 && s[start] != ' ' {
 			start--
 		}
 		start++
-		if s[start] >= 'a' && s[start] <= 'z' {
-			s = s[:start] + string(s[start]-32) + s[start+1:]
+		for i := 0; i <= end; i++ {
+			if s[i] >= 'a' && s[i] >= 'z' {
+				s = s[:i] + string(s[i]-32) + s[i+1:]
+			}
+		}
+		end = start - 1
+		count--
+	}
+	return s
+
+}
+func lowercase(s string, count int) string {
+	end := len(s) - 1
+
+	for count > 0 && end >= 0 {
+		for end >= 0 && s[end] == ' ' {
+			end--
+		}
+		start := end
+		for start >= 0 && s[start] != ' ' {
+			start--
+		}
+		start++
+		for j := start; j < end; j++ {
+			if s[j] >= 'A' && s[j] <= 'Z' {
+				s = s[:start] + string(s[j]+32) + s[start+1:]
+			}
 		}
 		end = start - 1
 		count--
 	}
 	return s
 }
-// func uppercaseWords(s string, count int) string {
+func HexToDeci(hex string) int {
+	num := 0
 
-// 	end := len(s) - 1
+	for _, ch := range hex {
 
-// 	for count > 0 && end >= 0 {
+		num = num * 16
 
-// 		for end >= 0 && s[end] == ' ' {
-// 			end--
-// 		}
-// 		start := end
-// 		for start >= 0 && s[start] != ' ' {
-// 			start--
-// 		}
-// 		start++
-// 		for i := 0; i <= end; i++ {
-// 			if s[i] >= 'a' && s[i] >= 'z' {
-// 				s = s[:i] + string(s[i]-32) + s[i+1:]
-// 			}
-// 		}
-// 		end = start - 1
-// 		count--
-// 	}
-// 	return s
+		if num >= '0' && num <= '9' {
+			num += int(ch) - '0'
+		}
+		if num >= 'A' && num <= 'F' {
+			num += int(ch-'A') + 10
+		}
+		if num >= 'a' && num <= 'f' {
+			num += int(ch-'a') + 10
+		}
+	}
 
-// }
-// func lowercase(s string, count int) string {
-// 	end := len(s) - 1
+	return num
 
-// 	for count > 0 && end >= 0 {
-// 		for end >= 0 && s[end] == ' ' {
-// 			end--
-// 		}
-// 		start := end
-// 		for start >= 0 && s[start] != ' ' {
-// 			start--
-// 		}
-// 		start++
-// 		for j := start; j < end; j++ {
-// 			if s[j] >= 'A' && s[j] <= 'Z' {
-// 				s = s[:start] + string(s[j]+32) + s[start+1:]
-// 			}
-// 		}
-// 		end = start - 1
-// 		count--
-// 	}
-// 	return s
-// }
-// func HexToDeci(hex string) int {
-// 	num := 0
-
-// 	for _, ch := range hex {
-
-// 		num = num * 16
-
-// 		if num >= '0' && num <= '9' {
-// 			num += int(ch) - '0'
-// 		}
-// 		if num >= 'A' && num <= 'F' {
-// 			num += int(ch-'A') + 10
-// 		}
-// 		if num >= 'a' && num <= 'f' {
-// 			num += int(ch-'a') + 10
-// 		}
-// 	}
-
-// 	return num
-
-// }
-// func BintoDec(bin string) int {
-// 	num:= 0
-// 	for _, ch:= range bin {
-// 		num = num *2
-// 		if ch == 1 {
-// 			num++
-// 		}
-// 	}
-// 	return num
-// }
+}
+func BintoDec(bin string) int {
+	num:= 0
+	for _, ch:= range bin {
+		num = num *2
+		if ch == 1 {
+			num++
+		}
+	}
+	return num
+}
