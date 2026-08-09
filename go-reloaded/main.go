@@ -28,7 +28,7 @@ func main() {
 }
 func Process(str string) string {
 	res := ""
-
+	inQuote := false
 	for i := 0; i < len(str); i++ {
 
 		start, end := FindPreviousWord(res) // used in all command checks
@@ -106,6 +106,8 @@ func Process(str string) string {
 		//Changing a to an and handling punctuations and single quotation ''
 		word := res[start : end+1]
 
+		
+
 		if i < len(str) { // stop out of range
 			switch str[i] {
 			case 'a', 'e', 'i', 'o', 'u',
@@ -142,7 +144,6 @@ func Process(str string) string {
 
 			case '\'': // single quotation handling
 
-				inQuote := false
 				if !inQuote {
 					// Opening quote
 

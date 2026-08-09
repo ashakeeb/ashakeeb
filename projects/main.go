@@ -31,6 +31,7 @@ func Process(str string) string {
 	res := ""
 
 	for i := 0; i < len(str); i++ {
+
 		start, end := FindPreviousWord(res)
 		cmd, skip := command(str, i)
 
@@ -38,6 +39,7 @@ func Process(str string) string {
 			if cmd == "cap" && skip == 8 {
 				words := int(str[i+6] - '0')
 				res = capitalized(res, words)
+
 			}
 
 			if cmd == "cap" && skip == 5 {
@@ -67,17 +69,78 @@ func Process(str string) string {
 				res = lowercase(res, words)
 			}
 			if cmd == "hex" && skip == 5 {
-				hexWord := res[start : end+1]
+				hexWord := res[start : end+1] // part of slice res[6:10] == 42 hex
 				decimanl := HexToDeci(hexWord)
-				res = res[:start] + strconv.Itoa(decimanl)
+				res = res[:start] + strconv.Itoa(decimanl) 
 			}
 			if cmd == "bin" && skip == 5 {
 				binWord := res[start : end+1]
 				decimal := BintoDec(binWord)
-				res = res[:start] + strconv.Itoa(decimal)
+				res = res[:start] + strconv.Itoa(decimal) 
 			}
 			i += skip - 1
 			continue
+		}
+
+		word := res[start: end+1]
+
+		if i < len(str) {
+			switch str[i] {
+				case 'a', 'e', 'i', 'o', 'u',
+					 'A', 'E', 'I', 'O', 'U' :
+
+					 switch word {
+					 	case "a" :
+							res =res[:start] + "an" + res[end+1:] // word before "a" and word after it
+
+						case "A" :
+							res =res[:start] + "An" + res[end+1:]
+					 }
+
+				case '.', ',', '!', '?', ':', ';':
+
+					res = removeTrailingSpaces(res)
+
+					res+= string(str[i])
+
+					if i+1 < len(str) &&
+					str[i+1] != ' ' &&
+					str[i+1] != '.' &&
+					str[i+1] != ',' &&
+					str[i+1] != '!' &&
+					str[i+1] != '?' &&
+					str[i+1] != ':' &&
+					str[i+1] != ';' {
+
+					res += " "
+				}
+				continue
+
+				case '\'' :
+					inQuote:= false
+					if !inQuote{
+
+						res+= "'"
+
+						for i+1 <len(str) && str[i+1] == ' '{
+							i++
+						}
+						inQuote = true
+					}else {
+					// Closing quote
+
+					// Remove spaces before the closing quote
+					for len(res) > 0 && res[len(res)-1] == ' ' {
+						res = res[:len(res)-1]
+					}
+
+					res += "'"
+					inQuote = false
+				}
+
+					continue
+			}
+
 		}
 		res += string(str[i])
 	}
@@ -89,13 +152,13 @@ func FindPreviousWord(str string) (int, int) {
 	end := len(str) - 1
 
 	for end >= 0 && str[end] == ' ' {
-		end-- 
+		end--
 	}
 	start := end
 	for start >= 0 && str[start] != ' ' {
-		start-- 
+		start--
 	}
-	start++ 
+	start++
 	return start, end
 }
 func command(s string, i int) (string, int) {
@@ -183,10 +246,9 @@ func command(s string, i int) (string, int) {
 }
 func capitalized(s string, count int) string {
 	end := len(s) - 1
-
 	for count > 0 && end >= 0 {
 
-		// skip spaces
+		//skip spaces
 		for end >= 0 && s[end] == ' ' {
 			end--
 		}
@@ -202,11 +264,11 @@ func capitalized(s string, count int) string {
 		if s[start] >= 'a' && s[start] <= 'z' {
 			s = s[:start] + string(s[start]-32) + s[start+1:]
 		}
-
 		// move before this word
 		end = start - 1
 
 		count--
+
 	}
 
 	return s
@@ -291,4 +353,10 @@ func BintoDec(bin string) int {
 	}
 
 	return num
+}
+func removeTrailingSpaces(str string) string {
+	for len(str) > 0 && str[len(str)-1] == ' ' {
+		str = str[:len(str)-1]
+	}
+	return str
 }
