@@ -29,7 +29,7 @@ func main() {
 
 func Process(str string) string {
 	res := ""
-
+	inQuote:= false
 	for i := 0; i < len(str); i++ {
 
 		start, end := FindPreviousWord(res)
@@ -117,7 +117,7 @@ func Process(str string) string {
 				continue
 
 				case '\'' :
-					inQuote:= false
+					
 					if !inQuote{
 
 						res+= "'"
@@ -129,15 +129,11 @@ func Process(str string) string {
 					}else {
 					// Closing quote
 
-					// Remove spaces before the closing quote
-					for len(res) > 0 && res[len(res)-1] == ' ' {
-						res = res[:len(res)-1]
-					}
+					res = removeTrailingSpaces(res)
 
 					res += "'"
 					inQuote = false
 				}
-
 					continue
 			}
 
