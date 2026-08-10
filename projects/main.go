@@ -36,12 +36,6 @@ func Process(str string) string {
 		cmd, skip := command(str, i)
 
 		if skip > 0 {
-			if cmd == "cap" && skip == 8 {
-				words := int(str[i+6] - '0')
-				res = capitalized(res, words)
-
-			}
-
 			if cmd == "cap" && skip == 5 {
 				for len(res) > 0 && res[len(res)-1] == ' ' {
 					res = res[:len(res)-1]
@@ -52,6 +46,12 @@ func Process(str string) string {
 					}
 				}
 			}
+			if cmd == "cap" && skip == 8 {
+				words := int(str[i+6] - '0')
+				res = capitalized(res, words)
+
+			}
+
 			if cmd == "up" && skip == 4 {
 				for j := start; j < len(res) && res[j] != ' '; j++ {
 					if res[j] >= 'a' && res[j] <= 'z' {
@@ -127,7 +127,6 @@ func Process(str string) string {
 						}
 						inQuote = true
 					}else {
-					// Closing quote
 
 					res = removeTrailingSpaces(res)
 
