@@ -43,7 +43,7 @@ func main() {
 		c := input[i]
 
 		if c < ' ' || c > '~' {
-			continue //if c[i] == \t skip it and go for next char (c[i])
+			continue //if c[i] == \t(nonp-ritable) skip it and go for next char (c[i])
 		}
 
 		start := (int(c)-32)*9 + 1// 'A'--> (65-32)*9 +1 = 298 --> line (298) in standard.txt
