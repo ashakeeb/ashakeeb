@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="page-header">
+            <a href="/posts" class="brand">Forum</a>
+            <a href="/logout" class="logout-link">Logout</a>
+        </header>
+
+        <h1>User Profile</h1>
+
+        <div class="profile-actions">
+            <a href="/profile/edit">Edit Profile</a>
+            <a href="/profile/change-password">Change Password</a>
+        </div>
+
+        <section class="profile-header">
+            <h2>{{.User.Username}}</h2>
+            <p>Forum Member</p>
+        </section>
+
+        <hr>
+
+        <h2>Posts by {{.User.Username}}</h2>
+
+        {{if .Posts}}
+            {{range .Posts}}
+                <article class="post-card">
+
+                    <h3>
+                        <a href="/post?id={{.ID}}">
+                            {{.Title}}
+                        </a>
+                    </h3>
+
+                    <p><strong>Category:</strong> {{.CategoryName}}</p>
+                    <p>{{.Content}}</p>
+
+                    <a href="/post?id={{.ID}}">View Post →</a>
+
+                </article>
+            {{end}}
+        {{else}}
+            <p>This user has not created any posts yet.</p>
+        {{end}}
+
+        <br>
+        <a href="/posts">← Back to All Posts</a>
+
+    </div>
+
+</body>
+</html>

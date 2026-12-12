@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Login</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>Welcome Back</h1>
+            <p>Login to your Forum account</p>
+
+            {{if .Success}}
+            <p class="success-message">{{.Success}}</p>
+            {{end}}
+
+            {{if .Message}}
+            <p class="error-message">{{.Message}}</p>
+            {{end}}
+
+            <form action="/login" method="POST" class="auth-form">
+
+                <label>Username:</label>
+                <input type="text" name="username" required>
+
+                <label>Password:</label>
+                <input type="password" name="password" required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <div class="auth-links">
+                <a href="/forgot-password">Forgot Password?</a>
+
+                <p>Don't have an account?
+                    <a href="/register">Register here</a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

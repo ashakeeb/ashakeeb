@@ -1,0 +1,32 @@
+# Compiled binaries
+*.out
+*.exe
+*.bin
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# IDE settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Nested Git repositories
+**/.git
+# Compiled object files
+*.o
+
+# Project executables
+Forum/forum
+atm-system/atm
+push-swap/checker-bin
+push-swap/push-swap
+push-swap/push-swap-bin
+
+# Temporary build files
+groupie-tracker/tmp/
+atm-system/data/users.txt

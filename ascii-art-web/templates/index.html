@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ASCII Art Generator</title>
+
+    <style>
+        form {
+        text-align: center;
+}
+        body {
+            background: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            background: #1e1e1e;
+            width: 500px;
+            padding: 30px;
+            margin: 50px auto;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 20px black;
+        }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            margin: 15px 0;
+        }
+
+        .fonts {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 20px 0;
+        }
+        .fonts label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            background: #00adb5;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #008c95;
+        }
+
+        pre {
+            background: black;
+            color: #00ff00;
+            padding: 20px;
+            text-align: left;
+            overflow-x: auto;
+            white-space: pre;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Text to ASCII Art Generator</h1>
+
+    <form action="/ascii-art" method="POST">
+
+        <label>Enter text</label><br>
+
+        <input type="text" name="text" placeholder="Type something">
+
+        <p><strong>Select a style:</strong></p>
+
+       <div class="fonts">
+    <label>
+        <input type="radio" name="banner" value="shadow">
+        Shadow
+    </label>
+
+    <label>
+        <input type="radio" name="banner" value="standard" checked>
+        Standard
+    </label>
+
+    <label>
+        <input type="radio" name="banner" value="thinkertoy">
+        Thinkertoy
+    </label>
+</div>
+
+        <button type="submit">Generate</button>
+
+    </form>
+
+    <pre>{{ .Result }}</pre>
+
+</div>
+
+</body>
+</html>

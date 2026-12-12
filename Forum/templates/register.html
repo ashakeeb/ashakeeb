@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Registration</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>Create an Account</h1>
+            <p>Join our Forum community</p>
+
+            {{if .Message}}
+            <p class="error-message">{{.Message}}</p>
+            {{end}}
+
+            <form action="/register" method="POST" class="auth-form">
+
+                <label>Username:</label>
+                <input type="text" name="username" required>
+
+                <label>Email:</label>
+                <input type="email" name="email" required>
+
+                <label>Password:</label>
+                <input type="password" name="password" required>
+
+                <label>Confirm Password:</label>
+                <input type="password" name="confirm_password" required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <div class="auth-links">
+                <p>Already have an account?
+                    <a href="/login">Login here</a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

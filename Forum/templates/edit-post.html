@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="page-header">
+            <a href="/posts" class="brand">Forum</a>
+            <a href="/logout" class="logout-link">Logout</a>
+        </header>
+
+        <h1>Edit Your Post</h1>
+
+        <form action="/posts/edit?id={{.ID}}" method="POST" class="auth-form">
+
+            <label>Title:</label>
+            <input type="text" name="title" value="{{.Title}}" required>
+
+            <label>Category:</label>
+            <select name="category_id" required>
+                <option value="1" {{if eq .CategoryID 1}}selected{{end}}>General Discussion</option>
+                <option value="2" {{if eq .CategoryID 2}}selected{{end}}>Technology</option>
+                <option value="3" {{if eq .CategoryID 3}}selected{{end}}>Programming</option>
+                <option value="4" {{if eq .CategoryID 4}}selected{{end}}>Help</option>
+            </select>
+
+            <label>Content:</label>
+            <textarea name="content" required>{{.Content}}</textarea>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+        <br>
+        <a href="/post?id={{.ID}}">Cancel</a>
+
+    </div>
+
+</body>
+</html>

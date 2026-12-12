@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="page-header">
+            <a href="/posts" class="brand">Forum</a>
+            <a href="/logout" class="logout-link">Logout</a>
+        </header>
+
+        <h1>Edit My Profile</h1>
+
+        {{if .Message}}
+        <p class="{{if .Success}}success-message{{else}}error-message{{end}}">
+            {{.Message}}
+        </p>
+        {{end}}
+
+        <form action="/profile/edit" method="POST" class="auth-form">
+
+            <label>Username:</label>
+            <input
+                type="text"
+                name="username"
+                value="{{.Username}}"
+                required
+            >
+
+            <label>Email:</label>
+            <input
+                type="email"
+                name="email"
+                value="{{.Email}}"
+                required
+            >
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+        <br>
+        <a href="/posts">Cancel</a>
+
+    </div>
+
+</body>
+</html>

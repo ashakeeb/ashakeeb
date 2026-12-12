@@ -1,8 +1,0 @@
-AcctNo      u.ID    Password
-______      ____    ________
-0           Alice	12345678al
-1           Michel  q1w2e3r4t5y6
-2           Ali	    1234567a
-4           hameed  1234567h
-5           hawra	1234567h 
-6           ali     1234567a

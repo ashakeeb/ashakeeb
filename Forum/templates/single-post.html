@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Post.Title}}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+       <header class="page-header">
+        <a href="/posts" class="brand">
+            <span class="brand-icon">💬</span>
+            Forum<span class="brand-dot">.</span>
+        </a>
+
+        <a href="/logout" class="logout-link">Logout</a>
+        </header>
+
+    <section class="single-post-card">
+
+    <div class="post-heading">
+        <span class="post-category">{{.Post.CategoryName}}</span>
+        <h1>{{.Post.Title}}</h1>
+        <p class="post-content">{{.Post.Content}}</p>
+        <p class="post-author">
+            Posted by: {{.Post.Username}} · {{.Post.CreatedAt}}
+        </p>
+    </div>
+
+    <div class="post-votes">
+        <h3>Votes</h3>
+        <p>👍 Likes: {{.Likes}} &nbsp; | &nbsp; 👎 Dislikes: {{.Dislikes}}</p>
+
+        <div class="vote-actions">
+            <form action="/votes" method="POST">
+                <input type="hidden" name="post_id" value="{{.Post.ID}}">
+                <input type="hidden" name="vote" value="1">
+                <button type="submit">👍 Like</button>
+            </form>
+
+            <form action="/votes" method="POST">
+                <input type="hidden" name="post_id" value="{{.Post.ID}}">
+                <input type="hidden" name="vote" value="-1">
+                <button type="submit">👎 Dislike</button>
+            </form>
+        </div>
+    </div>
+
+</section>
+
+<section class="comments-section">
+    <h2>Comments</h2>
+
+    {{range .Comments}}
+        <div class="comment-card">
+            <p><strong>{{.Username}}</strong></p>
+            <p>{{.Content}}</p>
+            <p>👍 Likes: {{.Likes}} | 👎 Dislikes: {{.Dislikes}}</p>
+
+            <div class="vote-actions">
+                <form action="/comments/vote" method="POST">
+                    <input type="hidden" name="comment_id" value="{{.ID}}">
+                    <input type="hidden" name="vote" value="1">
+                    <button type="submit">👍 Like</button>
+                </form>
+
+                <form action="/comments/vote" method="POST">
+                    <input type="hidden" name="comment_id" value="{{.ID}}">
+                    <input type="hidden" name="vote" value="-1">
+                    <button type="submit">👎 Dislike</button>
+                </form>
+            </div>
+
+            <form action="/comments/edit" method="POST" class="comment-edit-form">
+                <input type="hidden" name="comment_id" value="{{.ID}}">
+                <textarea name="content" required>{{.Content}}</textarea>
+                <button type="submit">Edit Comment</button>
+            </form>
+
+            <form action="/comments/delete" method="POST"
+                onsubmit="return confirm('Are you sure you want to delete this comment?');">
+                <input type="hidden" name="comment_id" value="{{.ID}}">
+                <button type="submit">Delete Comment</button>
+            </form>
+        </div>
+    {{else}}
+        <p>No comments yet.</p>
+    {{end}}
+
+    {{if .Message}}
+        <p class="error-message">{{.Message}}</p>
+    {{end}}
+
+    <div class="add-comment-card">
+        <h3>Add a Comment</h3>
+
+        <form action="/comments/create" method="POST" class="auth-form">
+            <input type="hidden" name="post_id" value="{{.Post.ID}}">
+            <textarea name="content" placeholder="Write your comment..." required></textarea>
+            <button type="submit">Submit Comment</button>
+        </form>
+    </div>
+</section>
+
+<section class="post-management">
+    <h3>Manage Post</h3>
+
+    <a href="/posts/edit?id={{.Post.ID}}">Edit Post</a>
+
+    <form action="/posts/delete" method="POST"
+        onsubmit="return confirm('Are you sure you want to delete this post?');">
+        <input type="hidden" name="id" value="{{.Post.ID}}">
+        <button type="submit">Delete Post</button>
+    </form>
+
+    <a href="/posts">Back to All Posts</a>
+</section>
+</div>
+</body>
+</html>

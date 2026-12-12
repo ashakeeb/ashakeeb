@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forum Posts</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+
+    <header class="page-header">
+    <a href="/posts" class="brand">
+        <span class="brand-icon">💬</span>
+        Forum<span class="brand-dot">.</span>
+    </a>
+
+    <nav>
+        <a href="/profile?id={{.UserID}}">My Profile</a>
+        <a href="/logout" class="logout-link">Logout</a>
+    </nav>
+    </header>
+
+   <h1>All Forum Posts</h1>
+    <a href="/posts/create" class="create-post-btn">+ Create a New Post</a>
+   
+    <hr>
+
+    <h3>Search Posts</h3>
+    <div class="filter-section">
+
+    <form action="/posts" method="GET">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by title or content..."
+            value="{{.Search}}"
+            required
+        >
+        <button type="submit">Search</button>
+    </form>
+    </div>
+
+    <br>
+
+    <h3>Filter by Category</h3>
+
+    <form action="/posts" method="GET">
+        <select name="category" required>
+            <option value="">Choose a category</option>
+            <option value="1">General Discussion</option>
+            <option value="2">Technology</option>
+            <option value="3">Programming</option>
+            <option value="4">Help</option>
+        </select>
+
+        <button type="submit">Filter</button>
+    </form>
+
+    <br>
+
+    <a href="/posts">All Categories</a>
+
+    <hr>
+
+    {{range .Posts}}
+        <article class="post-card">
+            <h2><a href="/post?id={{.ID}}">{{.Title}}</a></h2>
+            <p><strong>Category:</strong> {{.CategoryName}}</p>
+            <p>{{.Content}}</p>
+            <small>
+                Posted by:
+                <a href="/profile?id={{.UserID}}">{{.Username}}</a>
+            </small>
+            <br>
+            <small>{{.CreatedAt}}</small>
+            <br>
+            <a href="/post?id={{.ID}}">View Post</a>
+        </article>
+      
+    {{else}}
+        <p>No posts yet.</p>
+    {{end}}
+
+    {{if gt .TotalPages 1}}
+    <hr>
+
+        <div class="pagination">
+            {{if gt .CurrentPage 1}}
+                <a href="/posts?page={{subtract .CurrentPage 1}}{{if .Search}}&search={{.Search}}{{end}}{{if .Category}}&category={{.Category}}{{end}}">Previous</a>
+            {{end}}
+
+            <span> Page {{.CurrentPage}} of {{.TotalPages}} </span>
+
+            {{if lt .CurrentPage .TotalPages}}
+                <a href="/posts?page={{add .CurrentPage 1}}{{if .Search}}&search={{.Search}}{{end}}{{if .Category}}&category={{.Category}}{{end}}">Next</a>
+            {{end}}
+        </div>
+    {{end}}
+    </div>
+</body>
+</html>
