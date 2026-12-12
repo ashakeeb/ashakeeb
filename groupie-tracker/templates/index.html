@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Groupie Tracker</title>
+
+<style>
+
+    .title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 40px;
+}
+    .search-box {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+#search {
+    width: 350px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+#search:focus {
+    border-color: #333;
+}
+
+body{
+font-family:Arial;
+background:#eee;
+padding:20px;
+}
+
+
+.artists{
+
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:20px;
+max-width: 1200px;
+    margin: auto;
+
+}
+
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.artists {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card img{
+
+width:200px;
+height:200px;
+border-radius:50%;
+
+}
+
+
+a{
+
+text-decoration:none;
+color:black;
+
+}
+
+
+input{
+
+padding:10px;
+width:300px;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<h1 class="title">Groupie Tracker</h1>
+
+
+<div class="search-box">
+    <input 
+        id="search"
+        type="text"
+        placeholder="🔍 Search artist..."
+    >
+</div>
+
+
+<div class="artists">
+
+
+{{range .}}
+
+
+<a href="/artist/{{.ID}}">
+
+<div class="card">
+
+
+<img src="{{.Image}}">
+
+
+<h2>
+{{.Name}}
+</h2>
+
+
+<p>
+Created: {{.CreationDate}}
+</p>
+
+
+<p>
+First Album:
+{{.FirstAlbum}}
+</p>
+
+
+</div>
+
+
+</a>
+
+
+{{end}}
+
+
+</div>
+
+
+
+<script>
+
+let search =
+document.getElementById("search")
+
+
+search.addEventListener(
+"input",
+function(){
+
+let value =
+this.value.toLowerCase()
+
+
+document
+.querySelectorAll(".card")
+.forEach(card=>{
+
+
+if(card.innerText
+.toLowerCase()
+.includes(value))
+{
+
+card.style.display="block"
+
+}
+
+else{
+
+card.style.display="none"
+
+}
+
+
+})
+
+
+})
+
+
+</script>
+
+
+</body>
+
+</html>
