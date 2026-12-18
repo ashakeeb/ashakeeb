@@ -30,3 +30,7 @@ push-swap/push-swap-bin
 # Temporary build files
 groupie-tracker/tmp/
 atm-system/data/users.txt
+
+# Net-cat generated files
+net-cat/net-cat
+net-cat/chat.log
