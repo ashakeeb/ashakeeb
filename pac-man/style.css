@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111;
+    color: yellow;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    font-size: 40px;
+    margin: 10px 0;
+    width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    left: -70px;
+}
+
+#gameLayout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 15px;
+
+}
+
+#game {
+    width: 504px;
+    height: 558px;
+
+    background-color: black;
+
+    margin: 10px 0;
+    position: relative;
+}
+
+#maze {
+    display: grid;
+    grid-template-columns: repeat(28, 18px);
+    grid-template-rows: repeat(31, 18px);
+}
+
+.cell {
+    width: 18px;
+    height: 18px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wall {
+    background-color: blue;
+}
+
+.pellet {
+    position: relative;
+}
+
+.pellet::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background-color: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 6px;
+    left: 6px;
+}
+
+#pacman {
+    width: 16px;
+    height: 16px;
+    background-color: yellow;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#pauseScreen {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+#scoreboard {
+    margin: 0;
+    padding: 0;
+}
+
+#ghost {
+    width: 16px;
+    height: 16px;
+    background-color: red;
+    border-radius: 50% 50% 0 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+}

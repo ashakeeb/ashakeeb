@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pac-Man</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Pac-Man</h1>
+
+    <div id="gameLayout">
+
+        <div id="game">
+            <div id="maze"></div>
+            <div id="pacman"></div>
+            <div id="ghost"></div>
+
+            <div id="pauseScreen">
+                <h2 id="pauseTitle">PAUSED</h2>
+                <button id="continueBtn">Continue</button>
+                <button id="restartBtn">Restart</button>
+            </div>
+        </div>
+
+        <div id="scoreboard">
+            <p>Score: <span id="score">0</span></p>
+            <p>Time: <span id="timer">0</span> seconds</p>
+            <p>Lives: <span id="lives">3</span></p>
+            <button id="pauseBtn">Pause</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
