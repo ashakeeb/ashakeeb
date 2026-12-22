@@ -34,3 +34,5 @@ atm-system/data/users.txt
 # Net-cat generated files
 net-cat/net-cat
 net-cat/chat.log
+# Forum environment secrets
+Forum/.env

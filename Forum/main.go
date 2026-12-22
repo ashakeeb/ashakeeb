@@ -8,8 +8,6 @@ import (
 	"html/template"
 	"log"
 	"net/http"
-
-	"github.com/gorilla/sessions"
 )
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
@@ -103,10 +101,6 @@ func registerHandler(w http.ResponseWriter, r *http.Request) {
 func postsHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintln(w, "All Posts")
 }
-
-var store = sessions.NewCookieStore(
-	[]byte("forum-secret-key-change-this-later"),
-)
 
 func main() {
 

@@ -1,0 +1,4 @@
+.git
+forum
+database/*.db
+.env

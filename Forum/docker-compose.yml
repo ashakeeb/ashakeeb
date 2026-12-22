@@ -1,0 +1,11 @@
+services:
+  forum:
+    build: .
+    container_name: forum-app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./database:/app/database
+    environment:
+      - SESSION_SECRET=${SESSION_SECRET}
+    restart: unless-stopped
