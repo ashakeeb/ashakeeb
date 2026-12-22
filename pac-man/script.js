@@ -1,3 +1,6 @@
+// ========================================
+// Game State and DOM Elements
+// ========================================
 const maze = document.getElementById("maze");
 
 let score = 0;
@@ -17,6 +20,9 @@ const restartBtn = document.getElementById("restartBtn");
 const pauseTitle = document.getElementById("pauseTitle");
 let isPaused = false;
 
+// ========================================
+// Pause, Continue, and Restart Controls
+// ========================================
 pauseBtn.addEventListener("click", function () {
     isPaused = !isPaused;
 
@@ -66,6 +72,10 @@ restartBtn.addEventListener("click", function () {
     isPaused = false;
     pauseScreen.style.display = "none";
 });
+
+// ========================================
+// Maze Configuration
+// ========================================
 const ROWS = 31;
 const COLS = 28;
 const CELL_SIZE = 18;
@@ -104,7 +114,7 @@ const mazeLayout = [
     "############################"
 ];
 
-// Maze Creation
+// Create the maze by converting mazeLayout into HTML cells.
 function createMaze() {
     for (let row = 0; row < mazeLayout.length; row++) {
         for (let col = 0; col < mazeLayout[row].length; col++) {
@@ -125,14 +135,15 @@ function createMaze() {
 }
 
 createMaze();
-
+// ========================================
+// Player and Ghost Positions
+// ========================================
 let pacmanX = 18;
 let pacmanY = 18;
 let ghostX = 240;
 let ghostY = 250;
 let ghostPath = [];
 let ghostPathIndex = 0;
-
 
 const pacman = document.getElementById("pacman");
 const ghost = document.getElementById("ghost");
@@ -168,7 +179,9 @@ let direction = "";
 let lastTime = 0;
 const speed = 120; // pixels per second
 
-// Game loop.
+// ========================================
+// Game Loop and Pac-Man Movement
+// ========================================
 function gameLoop(timestamp) {
 
     if (lastTime === 0) {
@@ -187,6 +200,7 @@ function gameLoop(timestamp) {
         timerDisplay.textContent = Math.floor(elapsedTime);
     }
     const distance = speed * deltaTime;
+
     moveGhost(deltaTime);
     checkGhostCollision();
 
@@ -258,6 +272,9 @@ function gameLoop(timestamp) {
 
 requestAnimationFrame(gameLoop);
 
+// ========================================
+// Wall Collision Detection
+// ========================================
 function canMove(x, y) {
     const bounds = getPacmanBounds(x, y);
 
@@ -287,7 +304,7 @@ function canMove(x, y) {
 
     return true;
 }
-
+// Calculate Pac-Man's boundaries for collision detection.
 function getPacmanBounds(x, y) {
     return {
         left: x,
@@ -296,6 +313,9 @@ function getPacmanBounds(x, y) {
         bottom: y + 16
     };
 }
+// ========================================
+// Lives and Game Over
+// ========================================
 function loseLife() {
     lives--;
     livesDisplay.textContent = lives;
@@ -326,6 +346,9 @@ function loseLife() {
     ghostPathIndex = 0;
 }
 
+// ========================================
+// Ghost Movement
+// ========================================
 function moveGhost(deltaTime) {
     if (!gameStarted) return;
 
@@ -384,6 +407,7 @@ function moveGhost(deltaTime) {
     ghost.style.transform = `translate(${ghostX}px, ${ghostY}px)`;
 }
 
+// Check whether Pac-Man and the ghost overlap.
 function checkGhostCollision() {
     const pacmanBounds = getPacmanBounds(pacmanX, pacmanY);
     const ghostBounds = getPacmanBounds(ghostX, ghostY);
@@ -400,7 +424,9 @@ function checkGhostCollision() {
         ghost.style.transform = `translate(${ghostX}px, ${ghostY}px)`;
     }
 }
-
+// ========================================
+// Ghost Pathfinding (BFS)
+// ========================================
 function findPath(startRow, startCol, targetRow, targetCol) {
     const queue = [[startRow, startCol]];
 
